@@ -591,17 +591,24 @@ public class IbraGoogleAuthPlugin extends Plugin {
             return;
         }
         try {
-            if (resultCode != Activity.RESULT_OK || data == null) {
+            if (data != null) {
+                AuthorizationResult result = Identity.getAuthorizationClient(getActivity()).getAuthorizationResultFromIntent(data);
                 freeSavedCall();
-                call.reject("cancelled (resultCode=" + resultCode + ", data=" + (data != null) + ")");
-                return;
+                if (result != null && result.getAccessToken() != null) {
+                    resolveToken(call, result);
+                    return;
+                }
+            } else {
+                freeSavedCall();
             }
-            AuthorizationResult result = Identity.getAuthorizationClient(getActivity()).getAuthorizationResultFromIntent(data);
-            freeSavedCall();
-            resolveToken(call, result);
+            call.reject("cancelled (resultCode=" + resultCode + ", data=" + (data != null) + ")");
         } catch (Exception e) {
             freeSavedCall();
-            call.reject(String.valueOf(e.getMessage()));
+            String m = String.valueOf(e.getMessage());
+            if (e instanceof ApiException) {
+                m = "code " + ((ApiException) e).getStatusCode() + ": " + m;
+            }
+            call.reject(m + " (resultCode=" + resultCode + ")");
         }
     }
 
