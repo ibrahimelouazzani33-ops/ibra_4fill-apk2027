@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - patch_app.py
       - .github/workflows/build-apk.yml
 
 jobs:
@@ -31,26 +32,17 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           mkdir www
           cp ../index.html www/index.html
-          cat > ../patch_export.py <<'PYEOF'
-          import re, sys
-          p = sys.argv[1]
-          s = open(p, encoding="utf-8").read()
-          new = r'''async function exportBackup(){const data=JSON.stringify({txs,custs,bgImg:bgImgData||"",themeMode},null,2),name="IBRA_4FILL_Backup_"+getNowDateStr()+".json",P=window.Capacitor&&window.Capacitor.Plugins;if(P&&P.Filesystem&&P.Share){try{const r=await P.Filesystem.writeFile({path:name,data:data,directory:"CACHE",encoding:"utf8"});await P.Share.share({title:"IBRA 4FILL Backup",url:r.uri,dialogTitle:"حفظ النسخة الاحتياطية"});return;}catch(e){if(/cancel/i.test(String((e&&e.message)||e)))return;alert("تعذر التصدير: "+((e&&e.message)||e));return;}}const a=document.createElement("a");a.href="data:text/json;charset=utf-8,"+encodeURIComponent(data);a.download=name;a.click();}'''
-          s2, n = re.subn(r'function exportBackup\(\)\{.*?a\.click\(\);\}', lambda m: new, s, count=1, flags=re.S)
-          if n != 1:
-              sys.exit("exportBackup not found")
-          open(p, "w", encoding="utf-8").write(s2)
-          print("patched")
-          PYEOF
-          python3 ../patch_export.py www/index.html
+          python3 ../patch_app.py web www/index.html
           echo '{"appId":"com.ibra.fill","appName":"IBRA 4FILL","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
+          python3 ../patch_app.py native android
 
       - name: Use fixed signing key
         run: |
           mkdir -p ~/.android
           echo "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" | base64 -d > ~/.android/debug.keystore
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -E "SHA1|SHA-1" || true
 
       - name: Build APK
         run: |
