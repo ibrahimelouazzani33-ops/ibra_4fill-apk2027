@@ -207,15 +207,15 @@ function updateDriveUI(extra){
   if(u)u.style.display=linked?"inline-flex":"none";
 }
 function friendly(e){
-  var m=msgOf(e);
-  if(/cancel/i.test(m))return "تم الإلغاء";
-  if(/needs_consent/.test(m))return "أعد ربط الحساب";
+  var m=msgOf(e),raw=m?("\n\n[تفاصيل: "+m.slice(0,160)+"]"):"";
+  if(/needs_consent/.test(m))return "أعد ربط الحساب"+raw;
   if(/not implemented|native_missing/i.test(m))return "الميزة تعمل داخل تطبيق APK فقط";
-  if(/\b10\b|developer|12500|sign_in_failed|16\b/i.test(m))return "إعداد Google Cloud غير مكتمل (راجع الخطوات)";
-  if(/HTTP 403/.test(m))return "فعّل Google Drive API في Google Cloud";
-  if(/HTTP 401/.test(m))return "انتهت الصلاحية، أعد الربط";
+  if(/\b10\b|developer/i.test(m))return "إعداد Google Cloud غير مكتمل: تأكد من اسم الحزمة com.ibra.fill وبصمة SHA-1 في عميل Android"+raw;
+  if(/cancel/i.test(m))return "أُغلقت شاشة Google قبل إكمال الموافقة. إن لم تظهر لك شاشة اختيار الحساب أصلاً أو ظهرت رسالة حجب، فالإعداد في Google Cloud ناقص (أضف حسابك في Test users أو انشر التطبيق)"+raw;
+  if(/HTTP 403/.test(m))return "فعّل Google Drive API في Google Cloud"+raw;
+  if(/HTTP 401/.test(m))return "انتهت الصلاحية، أعد الربط"+raw;
   if(/failed to fetch|network/i.test(m))return "لا يوجد اتصال بالإنترنت";
-  return m||"خطأ غير معروف";
+  return (m||"خطأ غير معروف");
 }
 async function getToken(interactive){
   var g=plug("IbraGoogle");if(!g)throw new Error("native_missing");
@@ -339,15 +339,33 @@ function wireSettings(){
   var p=window.persistAll;
   if(typeof p==="function")window.persistAll=async function(){var r=await p.apply(this,arguments);scheduleBackup();return r;};
 }
+var ICO_BIO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v2"/><path d="M12 6.5a3.5 3.5 0 0 0-3.5 3.5v3c0 2 .6 3.7 1.7 5"/><path d="M12 10v3c0 2.2.8 4.2 2.2 5.8"/><path d="M19 10a7 7 0 0 0-3.2-5.9"/><path d="M19 12.5c0 2.3-.5 4.3-1.6 6"/><path d="M15.5 10a3.5 3.5 0 0 0-1.2-2.6"/></svg>';
+var ICO_DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M13 9l4 6M17 9l-4 6"/></svg>';
+function buildLockBg(){
+  var host=$("lk-bg");if(!host)return;
+  var syms=["+","−","×","÷","=","∑","∞","%","√","π","Δ","≈"],shapes=["lk-circle","lk-diamond","lk-tri"];
+  var pal=[["#FFD000","rgba(255,208,0,0.72)"],["#FF0022","rgba(255,0,34,0.68)"],["#FFFFFF","rgba(255,255,255,0.62)"]];
+  var frag=d.createDocumentFragment();
+  for(var i=0;i<34;i++){
+    var isSym=i%4!==3,col=pal[i%3],n=d.createElement("span");
+    n.className="lk-f "+(isSym?"lk-sym":"lk-shape "+shapes[i%3]);
+    if(isSym)n.textContent=syms[i%syms.length];
+    var px=((i*29+11)%92)+4,py=((i*43+7)%90)+5,sz=isSym?(16+(i%5)*4):(10+(i%4)*3),dur=12+(i%9)*2.2,delay=-((i*2.7)%16),dx=(i%2===0?1:-1)*(12+(i%4)*6),dy=-18-(i%5)*7,rot=(i%2===0?1:-1)*(22+(i%4)*14),op=(0.38+(i%4)*0.1).toFixed(2);
+    n.style.cssText="--x:"+px+"%;--y:"+py+"%;--sz:"+sz+"px;--nc:"+col[0]+";--ng:"+col[1]+";--dur:"+dur+"s;--delay:"+delay+"s;--dx:"+dx+"px;--dy:"+dy+"px;--rot:"+rot+"deg;--op:"+op;
+    frag.appendChild(n);
+  }
+  host.innerHTML="";host.appendChild(frag);
+}
 function buildLock(){
   var pad=$("lk-pad"),dots=$("lk-dots");
   if(!pad||!dots)throw new Error("lock_dom");
+  try{buildLockBg();}catch(e){}
   dots.innerHTML="<i></i><i></i><i></i><i></i>";pad.innerHTML="";
-  function mk(t,fn,id){var b=d.createElement("button");b.type="button";b.textContent=t;if(id)b.id=id;b.addEventListener("click",fn);pad.appendChild(b);return b;}
+  function mk(t,fn,id,html){var b=d.createElement("button");b.type="button";if(html)b.innerHTML=html;else b.textContent=t;if(id)b.id=id;b.addEventListener("click",fn);pad.appendChild(b);return b;}
   for(var i=1;i<=9;i++)(function(n){mk(String(n),function(){press(String(n));});})(i);
-  var bb=mk("بصمة",bioPress,"lk-bio");bb.style.fontSize="13px";
+  mk("",bioPress,"lk-bio",ICO_BIO);
   mk("0",function(){press("0");});
-  mk("⌫",back);
+  mk("",back,"lk-del",ICO_DEL);
   $("lk-cancel").addEventListener("click",function(){finish({cancel:true});});
 }
 function afterUnlock(){setTimeout(function(){if(driveLinked())scheduleBackup();},4000);}
@@ -366,25 +384,42 @@ try{
 }
 })();'''
 
-EXTRAS_CSS = r'''#lock-screen{display:none;position:fixed;inset:0;z-index:10000;background:#101720;color:#fff;align-items:center;justify-content:center;padding:20px;overflow:auto}
-html.locked #lock-screen,html.lk-open #lock-screen{display:flex}
-.lk-box{width:100%;max-width:320px;text-align:center}
-.lk-logo{font-size:24px;font-weight:800;color:#FFD000;margin-bottom:6px;letter-spacing:.5px}
-.lk-title{font-size:15px;font-weight:700;margin:8px 0 18px;color:#fff}
-.lk-dots{display:flex;gap:14px;justify-content:center;margin-bottom:8px;direction:ltr}
-.lk-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #FFD000;display:block}
-.lk-dots i.on{background:#FFD000}
-.lk-msg{min-height:22px;font-size:12.5px;font-weight:700;color:#FF6B7D;margin-bottom:10px}
-.lk-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;direction:ltr;max-width:260px;margin:0 auto}
-.lk-pad button{height:62px;border-radius:50%;font-size:22px;font-weight:800;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.22);cursor:pointer}
-.lk-pad button:active{background:#FFD000;color:#101720}
-.lk-link{margin-top:16px;background:none;border:none;color:#E4E4E7;font-size:13px;font-weight:700;cursor:pointer;padding:8px 14px}
+EXTRAS_CSS = r'''#lock-screen{display:none;position:fixed;inset:0;z-index:10000;color:#fff;align-items:center;justify-content:center;padding:18px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,rgba(255,208,0,0.13) 0%,rgba(255,208,0,0) 60%),linear-gradient(155deg,#101720 0%,#0B111A 48%,#131D2B 100%)}
+html.locked #lock-screen,html.lk-open #lock-screen{display:flex;animation:lkFade .28s ease-out}
+@keyframes lkFade{from{opacity:0}to{opacity:1}}
+#lk-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lk-f{position:absolute;left:var(--x,50%);top:var(--y,50%);opacity:0;pointer-events:none;user-select:none;will-change:transform,opacity;animation:lkDrift var(--dur,18s) ease-in-out var(--delay,0s) infinite}
+.lk-sym{font-size:var(--sz,20px);font-weight:800;line-height:1;color:var(--nc,#FFD000);text-shadow:0 0 8px var(--ng),0 0 18px var(--ng)}
+.lk-shape{width:var(--sz,14px);height:var(--sz,14px);border:2px solid var(--nc,#FF0022);box-shadow:0 0 8px var(--ng),inset 0 0 6px var(--ng)}
+.lk-circle{border-radius:50%}
+.lk-diamond{border-radius:3px}
+.lk-tri{width:0;height:0;border:none;box-shadow:none;border-left:calc(var(--sz,14px)*0.58) solid transparent;border-right:calc(var(--sz,14px)*0.58) solid transparent;border-bottom:var(--sz,14px) solid var(--nc,#FFD000);filter:drop-shadow(0 0 8px var(--ng))}
+@keyframes lkDrift{0%{opacity:0;transform:translate3d(0,18px,0) rotate(0deg) scale(0.92)}20%{opacity:var(--op,0.58)}50%{opacity:var(--op,0.68);transform:translate3d(var(--dx,16px),var(--dy,-24px),0) rotate(var(--rot,28deg)) scale(1.04)}82%{opacity:var(--op,0.52)}100%{opacity:0;transform:translate3d(calc(var(--dx,16px)*-0.5),calc(var(--dy,-24px)*-1.15),0) rotate(calc(var(--rot,28deg)*1.6)) scale(0.95)}}
+.lk-box{position:relative;z-index:2;width:100%;max-width:340px;margin-top:38px;padding:0 22px 22px;text-align:center;border-radius:30px;background:rgba(22,30,42,0.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.18);box-shadow:0 22px 54px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.14)}
+html.locked .lk-box,html.lk-open .lk-box{animation:lkRise .38s ease-out}
+@keyframes lkRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lk-badge{width:76px;height:76px;margin:-38px auto 12px;border-radius:50%;background:#FFD000;color:#101720;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px rgba(255,208,0,0.16),0 12px 28px rgba(255,208,0,0.45);animation:lkPulse 2.8s ease-in-out infinite}
+.lk-badge svg{width:36px;height:36px}
+@keyframes lkPulse{0%,100%{box-shadow:0 0 0 7px rgba(255,208,0,0.16),0 12px 28px rgba(255,208,0,0.4)}50%{box-shadow:0 0 0 13px rgba(255,208,0,0.07),0 12px 34px rgba(255,208,0,0.6)}}
+.lk-logo{font-size:27px;font-weight:800;letter-spacing:2px;color:#fff;direction:ltr}
+.lk-logo span{color:#FFD000}
+.lk-title{font-size:13.5px;font-weight:700;margin:6px 0 20px;color:#E4E4E7}
+.lk-dots{display:flex;gap:16px;justify-content:center;margin-bottom:8px;direction:ltr}
+.lk-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #FFD000;display:block;transition:transform .15s,background .15s,box-shadow .15s}
+.lk-dots i.on{background:#FFD000;transform:scale(1.18);box-shadow:0 0 12px rgba(255,208,0,0.85)}
+.lk-msg{min-height:22px;font-size:12.5px;font-weight:800;color:#FF5A70;margin-bottom:12px}
+.lk-pad{display:grid;grid-template-columns:repeat(3,68px);justify-content:center;gap:14px;direction:ltr;margin:0 auto}
+.lk-pad button{width:68px;height:68px;border-radius:50%;padding:0;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:transform .1s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.lk-pad button svg{width:26px;height:26px}
+.lk-pad button:active{background:#FFD000;color:#101720;transform:scale(0.93);box-shadow:0 0 18px rgba(255,208,0,0.6)}
+.lk-link{margin-top:18px;background:none;border:none;color:#E4E4E7;font-size:13px;font-weight:700;cursor:pointer;padding:8px 14px}
 @keyframes lkShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
-.lk-shake{animation:lkShake .35s}
+.lk-box.lk-shake{animation:lkShake .35s!important}
+@media (prefers-reduced-motion:reduce){.lk-f{animation:none;opacity:0.35}.lk-badge{animation:none}}
 .xrow{flex-direction:column;align-items:stretch}
 .xrow .set-row-actions{justify-content:flex-start}'''
 
-LOCK_HTML = r'''<div id="lock-screen" dir="rtl"><div class="lk-box"><div class="lk-logo">IBRA 4FILL</div><div class="lk-title" id="lk-title">أدخل الرمز</div><div class="lk-dots" id="lk-dots"></div><div class="lk-msg" id="lk-msg"></div><div class="lk-pad" id="lk-pad"></div><button type="button" class="lk-link" id="lk-cancel" style="display:none">إلغاء</button></div></div>'''
+LOCK_HTML = r'''<div id="lock-screen" dir="rtl"><div id="lk-bg" aria-hidden="true"></div><div class="lk-box"><div class="lk-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="lk-logo">IBRA <span>4FILL</span></div><div class="lk-title" id="lk-title">أدخل الرمز</div><div class="lk-dots" id="lk-dots"></div><div class="lk-msg" id="lk-msg"></div><div class="lk-pad" id="lk-pad"></div><button type="button" class="lk-link" id="lk-cancel" style="display:none">إلغاء</button></div></div>'''
 
 SETTINGS_HTML = r'''<div class="set-row xrow"><div><b style="font-size:13px">قفل التطبيق (بصمة / رمز PIN)</b><br><small id="lock-status" style="color:var(--mut);font-size:11px">غير مفعّل</small></div><div class="set-row-actions"><button type="button" class="btn gold sm" id="btn-lock-set">تفعيل</button><button type="button" class="btn gray sm" id="btn-bio" style="display:none">تفعيل البصمة</button><button type="button" class="btn gray sm" id="btn-lock-off" style="display:none">إيقاف القفل</button></div></div>
 <div class="set-row xrow"><div><b style="font-size:13px">حساب Google والنسخ التلقائي على Drive</b><br><small id="drive-status" style="color:var(--mut);font-size:11px">غير مرتبط</small></div><div class="set-row-actions"><button type="button" class="btn gold sm" id="btn-drive-link">ربط حساب Google</button><button type="button" class="btn gold sm" id="btn-drive-now" style="display:none">نسخ الآن</button><button type="button" class="btn gray sm" id="btn-drive-restore" style="display:none">استعادة من Drive</button><button type="button" class="btn gray sm" id="btn-drive-off" style="display:none">إيقاف الربط</button></div></div>'''
@@ -491,6 +526,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.gms.auth.api.identity.AuthorizationRequest;
 import com.google.android.gms.auth.api.identity.AuthorizationResult;
 import com.google.android.gms.auth.api.identity.Identity;
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
 import java.util.List;
@@ -532,7 +568,13 @@ public class IbraGoogleAuthPlugin extends Plugin {
                         resolveToken(call, result);
                     }
                 })
-                .addOnFailureListener(e -> call.reject(String.valueOf(e.getMessage())));
+                .addOnFailureListener(e -> {
+                    String m = String.valueOf(e.getMessage());
+                    if (e instanceof ApiException) {
+                        m = "code " + ((ApiException) e).getStatusCode() + ": " + m;
+                    }
+                    call.reject(m);
+                });
         } catch (Exception e) {
             call.reject(String.valueOf(e.getMessage()));
         }
@@ -551,7 +593,7 @@ public class IbraGoogleAuthPlugin extends Plugin {
         try {
             if (resultCode != Activity.RESULT_OK || data == null) {
                 freeSavedCall();
-                call.reject("cancelled");
+                call.reject("cancelled (resultCode=" + resultCode + ", data=" + (data != null) + ")");
                 return;
             }
             AuthorizationResult result = Identity.getAuthorizationClient(getActivity()).getAuthorizationResultFromIntent(data);
