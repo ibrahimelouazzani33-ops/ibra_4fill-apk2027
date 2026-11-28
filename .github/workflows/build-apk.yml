@@ -9,9 +9,15 @@ on:
       - patch_app.py
       - .github/workflows/build-apk.yml
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +29,22 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Prepare signing key
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Missing secrets. Add KEYSTORE_BASE64 and KEYSTORE_PASSWORD in Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          KS_PASS_CLEAN=$(printf %s "$KEYSTORE_PASSWORD" | tr -d '[:space:]')
+          printf %s "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.keystore"
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS_CLEAN" -alias ibra > /dev/null 2>&1; then
+            echo "::error::Signing key is invalid. Re-copy KEYSTORE_BASE64 and KEYSTORE_PASSWORD exactly."
+            exit 1
+          fi
+          echo "KS_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          echo "KS_PASS=$KS_PASS_CLEAN" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS_CLEAN" -alias ibra | grep -E "SHA1|SHA256" || true
 
       - name: Create Capacitor project
         run: |
@@ -38,19 +60,28 @@ jobs:
           npx cap sync android
           python3 ../patch_app.py native android
 
-      - name: Use fixed signing key
-        run: |
-          mkdir -p ~/.android
-          echo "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" | base64 -d > ~/.android/debug.keystore
-          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -E "SHA1|SHA-1" || true
-
-      - name: Build APK
+      - name: Build signed release APK
         run: |
           cd app/android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
+
+      - name: Collect APK
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk IBRA-4FILL.apk
+          ls -l IBRA-4FILL.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | tail -1)
+          if [ -n "$APKSIGNER" ]; then "$APKSIGNER" verify --print-certs IBRA-4FILL.apk | grep -E "SHA-1|SHA-256" || true; fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: IBRA-4FILL-APK
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: IBRA-4FILL.apk
+
+      - name: Publish public download (GitHub Release)
+        uses: softprops/action-gh-release@v2
+        continue-on-error: true
+        with:
+          tag_name: v${{ github.run_number }}
+          name: IBRA 4FILL v${{ github.run_number }}
+          files: IBRA-4FILL.apk
