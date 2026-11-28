@@ -32,19 +32,37 @@ jobs:
 
       - name: Prepare signing key
         run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Missing secrets. Add KEYSTORE_BASE64 and KEYSTORE_PASSWORD in Settings > Secrets and variables > Actions"
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secret KEYSTORE_PASSWORD is missing (Settings > Secrets and variables > Actions)"
             exit 1
           fi
-          KS_PASS_CLEAN=$(printf %s "$KEYSTORE_PASSWORD" | tr -d '[:space:]')
-          printf %s "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.keystore"
-          if ! keytool -list -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS_CLEAN" -alias ibra > /dev/null 2>&1; then
-            echo "::error::Signing key is invalid. Re-copy KEYSTORE_BASE64 and KEYSTORE_PASSWORD exactly."
+          export KS_PASS_CLEAN=$(printf %s "$KEYSTORE_PASSWORD" | tr -d '[:space:]')
+          KS="$RUNNER_TEMP/release.keystore"
+          if [ -f release.keystore.enc ]; then
+            echo "Using encrypted keystore file from the repository"
+            if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in release.keystore.enc -out "$KS" -pass env:KS_PASS_CLEAN 2> /dev/null; then
+              echo "::error::Could not decrypt release.keystore.enc - KEYSTORE_PASSWORD is wrong or has extra characters"
+              exit 1
+            fi
+          elif [ -n "$KEYSTORE_BASE64" ]; then
+            CLEAN=$(printf %s "$KEYSTORE_BASE64" | tr -d '[:space:]')
+            echo "KEYSTORE_BASE64 length: ${#CLEAN} (expected about 3484)"
+            echo "Invalid characters: $(printf %s "$CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c) (expected 0)"
+            if ! printf %s "$CLEAN" | base64 -d > "$KS" 2> /dev/null; then
+              echo "::error::KEYSTORE_BASE64 was pasted incorrectly. Upload release.keystore.enc to the repository instead."
+              exit 1
+            fi
+          else
+            echo "::error::No signing key. Upload release.keystore.enc to the repository root."
             exit 1
           fi
-          echo "KS_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          if ! keytool -list -keystore "$KS" -storepass "$KS_PASS_CLEAN" -alias ibra > /dev/null 2>&1; then
+            echo "::error::Signing key is invalid or KEYSTORE_PASSWORD does not match it."
+            exit 1
+          fi
+          echo "KS_FILE=$KS" >> "$GITHUB_ENV"
           echo "KS_PASS=$KS_PASS_CLEAN" >> "$GITHUB_ENV"
-          keytool -list -v -keystore "$RUNNER_TEMP/release.keystore" -storepass "$KS_PASS_CLEAN" -alias ibra | grep -E "SHA1|SHA256" || true
+          keytool -list -v -keystore "$KS" -storepass "$KS_PASS_CLEAN" -alias ibra | grep -E "SHA1|SHA256" || true
 
       - name: Create Capacitor project
         run: |
