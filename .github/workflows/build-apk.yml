@@ -69,11 +69,22 @@ jobs:
           mkdir app
           cd app
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/app@6 @capacitor/local-notifications@6
           mkdir www
           cp ../index.html www/index.html
-          python3 ../patch_app.py web www/index.html
-          echo '{"appId":"com.ibra.fill","appName":"IBRA 4FILL","webDir":"www"}' > capacitor.config.json
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.ibra.fill",
+            "appName": "4Filo Pro",
+            "webDir": "www",
+            "plugins": {
+              "LocalNotifications": {
+                "smallIcon": "ic_stat_4filo",
+                "iconColor": "#FFD000"
+              }
+            }
+          }
+          EOF
           npx cap add android
           npx cap sync android
           python3 ../patch_app.py native android
