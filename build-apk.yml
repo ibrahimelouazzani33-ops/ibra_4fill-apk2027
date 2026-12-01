@@ -1,0 +1,116 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - patch_app.py
+      - .github/workflows/build-apk.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare signing key
+        run: |
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secret KEYSTORE_PASSWORD is missing (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          export KS_PASS_CLEAN=$(printf %s "$KEYSTORE_PASSWORD" | tr -d '[:space:]')
+          KS="$RUNNER_TEMP/release.keystore"
+          if [ -f release.keystore.enc ]; then
+            echo "Using encrypted keystore file from the repository"
+            if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in release.keystore.enc -out "$KS" -pass env:KS_PASS_CLEAN 2> /dev/null; then
+              echo "::error::Could not decrypt release.keystore.enc - KEYSTORE_PASSWORD is wrong or has extra characters"
+              exit 1
+            fi
+          elif [ -n "$KEYSTORE_BASE64" ]; then
+            CLEAN=$(printf %s "$KEYSTORE_BASE64" | tr -d '[:space:]')
+            echo "KEYSTORE_BASE64 length: ${#CLEAN} (expected about 3484)"
+            echo "Invalid characters: $(printf %s "$CLEAN" | tr -d 'A-Za-z0-9+/=' | wc -c) (expected 0)"
+            if ! printf %s "$CLEAN" | base64 -d > "$KS" 2> /dev/null; then
+              echo "::error::KEYSTORE_BASE64 was pasted incorrectly. Upload release.keystore.enc to the repository instead."
+              exit 1
+            fi
+          else
+            echo "::error::No signing key. Upload release.keystore.enc to the repository root."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KS" -storepass "$KS_PASS_CLEAN" -alias ibra > /dev/null 2>&1; then
+            echo "::error::Signing key is invalid or KEYSTORE_PASSWORD does not match it."
+            exit 1
+          fi
+          echo "KS_FILE=$KS" >> "$GITHUB_ENV"
+          echo "KS_PASS=$KS_PASS_CLEAN" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$KS" -storepass "$KS_PASS_CLEAN" -alias ibra | grep -E "SHA1|SHA256" || true
+
+      - name: Create Capacitor project
+        run: |
+          mkdir app
+          cd app
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/app@6 @capacitor/local-notifications@6
+          mkdir www
+          cp ../index.html www/index.html
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.ibra.fill",
+            "appName": "4Filo Pro",
+            "webDir": "www",
+            "plugins": {
+              "LocalNotifications": {
+                "smallIcon": "ic_stat_4filo",
+                "iconColor": "#FFD000"
+              }
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+          python3 ../patch_app.py native android
+
+      - name: Build signed release APK
+        run: |
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Collect APK
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk IBRA-4FILL.apk
+          ls -l IBRA-4FILL.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | tail -1)
+          if [ -n "$APKSIGNER" ]; then "$APKSIGNER" verify --print-certs IBRA-4FILL.apk | grep -E "SHA-1|SHA-256" || true; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IBRA-4FILL-APK
+          path: IBRA-4FILL.apk
+
+      - name: Publish public download (GitHub Release)
+        uses: softprops/action-gh-release@v2
+        continue-on-error: true
+        with:
+          tag_name: v${{ github.run_number }}
+          name: IBRA 4FILL v${{ github.run_number }}
+          files: IBRA-4FILL.apk
