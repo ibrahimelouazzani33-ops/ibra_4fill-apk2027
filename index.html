@@ -294,7 +294,7 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;font-size:12.5px;pa
 <script>
 "use strict";
 /* ---------- core: utils, state, persistence ---------- */
-const APP_VERSION="01.00";
+const APP_VERSION="01.01";
 const URL_PRIVACY="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/privacy.html";
 const URL_TERMS="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/terms.html";
 const DEV_WA="212698909205";
@@ -1588,6 +1588,16 @@ Object.assign(K,{
 "تذكير بتسجيل الخدمات",
 "Reminders to log your work"
 ],
+"nt_native_web": [
+"أنت تفتح نسخة المتصفح، افتح تطبيق 4Filo Pro المثبّت على الهاتف لتعمل الإشعارات",
+"نتا فاتح نسخة المتصفح، حل تطبيق 4Filo Pro المثبّت فالتيليفون باش تخدم الإشعارات",
+"You are in the browser version — open the installed 4Filo Pro app for notifications"
+],
+"nt_old_apk": [
+"هذا الإصدار من التطبيق لا يتضمن الإشعارات، ثبّت أحدث APK",
+"هاد النسخة د التطبيق ما فيهاش الإشعارات، ثبّت آخر APK",
+"This app build has no notifications support — install the latest APK"
+],
 "nt_native": [
 "الإشعارات تعمل داخل تطبيق APK فقط",
 "الإشعارات كتخدم غير فتطبيق APK",
@@ -2875,7 +2885,12 @@ async function shareEntityPdf(kind,name,per,ref){
 
 /* ---------- local notifications (reminders, work when the app is closed) ---------- */
 const NT={min:1000,max:2999,chan:"reminders"};
-function ntPlugin(){return isNative()?plug("LocalNotifications"):null;}
+function ntState(){
+  if(!isNative())return "web";
+  try{const C=window.Capacitor;if(C&&typeof C.isPluginAvailable==="function"&&!C.isPluginAvailable("LocalNotifications"))return "missing";}catch(e){}
+  return "ok";
+}
+function ntPlugin(){return ntState()==="ok"?plug("LocalNotifications"):null;}
 async function ntPermission(prompt){
   const p=ntPlugin();if(!p)return false;
   try{let r=await p.checkPermissions();if(r&&r.display==="granted")return true;if(!prompt)return false;r=await p.requestPermissions();return !!(r&&r.display==="granted");}catch(e){return false;}
@@ -2914,7 +2929,7 @@ async function ntInit(){
 }
 async function ntTest(){
   const p=ntPlugin();
-  if(!p){toast(t("nt_native"),{type:"err"});return;}
+  if(!p){const st=ntState();toast(t(st==="missing"?"nt_old_apk":"nt_native_web"),{type:"err"});return;}
   if(!(await ntPermission(true))){toast(t("nt_denied"),{type:"err"});return;}
   try{
     const hasCh=await ntChannel(p),o={id:NT.max+1,title:t("nt_title"),body:t("nt_body1"),schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true},smallIcon:"ic_stat_4filo"};
@@ -2945,7 +2960,7 @@ function renderSettings(){
       setItem("security","lock",t("st_security"),lockEnabled()?t("on"):t("off"))+
       setItem("backup","cloud",t("st_backup"),driveLinked()?t("drv_linked"):t("drv_unlinked"))+
       setItem("trash","trash",t("st_trash"),t("st_trash_s"),trash.length?String(trash.length):"")+
-      '<div class="foot"><div dir="ltr">© 4Filo Pro</div><div class="ver">'+esc(t("version"))+' '+esc(APP_VERSION)+'</div><div class="links"><a class="lnk" data-act="open-url" data-u="'+esc(URL_TERMS)+'">'+esc(t("terms"))+'</a><span>·</span><a class="lnk" data-act="open-url" data-u="'+esc(URL_PRIVACY)+'">'+esc(t("privacy"))+'</a></div><button type="button" class="btn wa sm" style="margin:6px auto 0" data-act="contact-dev">'+ic("chat","sm")+esc(t("contact_dev"))+'</button><div class="dev">Developed by EL-OUAZZANI BRAHIM</div></div>';
+      '<div class="foot"><div dir="ltr">© 4Filo Pro</div><div class="ver">'+esc(t("version"))+' '+esc(APP_VERSION)+' · '+(isNative()?"APK":"Web")+'</div><div class="links"><a class="lnk" data-act="open-url" data-u="'+esc(URL_TERMS)+'">'+esc(t("terms"))+'</a><span>·</span><a class="lnk" data-act="open-url" data-u="'+esc(URL_PRIVACY)+'">'+esc(t("privacy"))+'</a></div><button type="button" class="btn wa sm" style="margin:6px auto 0" data-act="contact-dev">'+ic("chat","sm")+esc(t("contact_dev"))+'</button><div class="dev">Developed by EL-OUAZZANI BRAHIM</div></div>';
   }else if(v==="appearance"){
     h=setHead(t("st_appearance"),true)+
      '<div class="set-row col"><b>'+esc(t("ap_mode"))+'</b><div class="chips">'+chip("set-opt","theme","night",t("ap_night"),cfg.theme!=="day")+chip("set-opt","theme","day",t("ap_day"),cfg.theme==="day")+'</div></div>'+
