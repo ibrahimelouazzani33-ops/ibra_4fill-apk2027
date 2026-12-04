@@ -75,7 +75,7 @@ jobs:
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.ibra.fill",
-            "appName": "4Filo Pro",
+            "appName": "IBRA 4FIL PRO",
             "webDir": "www",
             "plugins": {
               "LocalNotifications": {
