@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101720">
-<title>4Filo Pro</title>
+<title>IBRA 4FIL PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("ibra_pin_hash"))document.documentElement.classList.add("locked")}catch(e){}setTimeout(function(){if(!window.__ibraReady)document.documentElement.classList.remove("locked","lk-open")},6000);</script>
 <style>
@@ -40,7 +40,7 @@ header{background:rgba(var(--hr),var(--gA));backdrop-filter:blur(var(--gB));-web
 .icon-btn:active{transform:scale(.92)}
 body.day .icon-btn{background:rgba(255,255,255,.7);color:var(--on-ac);}
 .brand{display:flex;align-items:center;color:var(--txt);direction:ltr}
-.brand svg{height:30px;width:auto;display:block}
+.brand svg{height:34px;width:auto;display:block}
 .brand .pro{color:var(--ac)}
 #btn-sync .st{position:absolute;inset-inline-end:-3px;top:-3px;width:10px;height:10px;border-radius:50%;border:2px solid var(--menu);display:none}
 #btn-sync.s-ok{color:var(--ok)}#btn-sync.s-busy{color:var(--ac)}#btn-sync.s-pending{color:var(--warn)}#btn-sync.s-off{color:var(--mut)}
@@ -52,7 +52,9 @@ body.day .icon-btn{background:rgba(255,255,255,.7);color:var(--on-ac);}
 .tab.active .ic{animation:popin .3s cubic-bezier(.2,1.4,.4,1)}
 .sec{display:none}.sec.active{display:block;animation:secIn .28s ease-out}
 @keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 2px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:0 2px}
+.dash-head .dash-title{flex:1}
+.icon-btn.eye{width:32px;height:32px;border-radius:10px}.icon-btn.eye .ic{width:20px;height:20px}
 .dash-title{font-size:12px;font-weight:800;color:var(--txt)}
 .dash-tag{font-size:10px;font-weight:800;color:var(--on-ac);background:var(--ac);padding:2px 8px;border-radius:999px}
 .card{background:rgba(var(--sr),var(--cA));backdrop-filter:blur(var(--cB));-webkit-backdrop-filter:blur(var(--cB));border:1px solid var(--bdg);box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);border-radius:18px;padding:14px;margin-bottom:12px}
@@ -209,7 +211,7 @@ html.locked .lk-box,html.lk-open .lk-box{animation:rise2 .38s ease-out}
 .lk-badge{width:76px;height:76px;margin:-38px auto 12px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 7px rgba(var(--acr),.16),0 12px 28px rgba(var(--acr),.45);animation:lkPulse 2.8s ease-in-out infinite}
 .lk-badge svg{width:36px;height:36px}
 @keyframes lkPulse{0%,100%{box-shadow:0 0 0 7px rgba(var(--acr),.16),0 12px 28px rgba(var(--acr),.4)}50%{box-shadow:0 0 0 13px rgba(var(--acr),.07),0 12px 34px rgba(var(--acr),.6)}}
-.lk-logo{display:flex;justify-content:center;color:#fff;direction:ltr}.lk-logo svg{height:34px;width:auto}
+.lk-logo{display:flex;justify-content:center;color:#fff;direction:ltr}.lk-logo svg{height:46px;width:auto}
 .lk-title{font-size:13.5px;font-weight:700;margin:8px 0 20px;color:#E4E4E7}
 .lk-dots{display:flex;gap:16px;justify-content:center;margin-bottom:8px;direction:ltr}
 .lk-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac);display:block;transition:transform .15s,background .15s,box-shadow .15s}
@@ -228,6 +230,26 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;font-size:12.5px;pa
 .mp-btn{font-size:8.5px;padding:0;text-overflow:clip;letter-spacing:-.1px}
 .ph{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
 .lk-logo .pro{color:var(--ac)}
+.mini-p.r3{grid-template-columns:repeat(3,1fr);margin-top:3px;padding-top:0;border-top:0}
+.rel-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px dashed var(--bd);font-size:12.5px;font-weight:700}
+.rel-st{font-weight:800;white-space:nowrap}.rel-st.ok{color:var(--ok)}.rel-st.bad{color:var(--warn)}
+
+.modal.wl{display:block}.modal.wl .modal-box{margin:8px auto 24px}
+.wl-logo{display:flex;justify-content:center;color:var(--txt);margin:2px 0 10px}.wl-logo svg{height:52px;width:auto}
+.wl h2{font-size:17px;font-weight:800;margin:12px 0 6px;color:var(--ac)}
+.wl p{font-size:13.2px;color:var(--mut);line-height:1.85;margin-bottom:8px}
+.wl-it{display:flex;gap:10px;background:rgba(var(--br),calc(var(--cA)*.9));border:1px solid var(--bdg);border-radius:14px;padding:10px;margin:8px 0}
+.wl-it .si{width:34px;height:34px;border-radius:10px;background:rgba(var(--acr),.18);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+body.day .wl-it .si{color:var(--on-ac)}
+.wl-it b{display:block;font-size:13px;margin-bottom:2px}.wl-it span.d{font-size:12.3px;color:var(--mut);line-height:1.75}
+.wl .sign{margin-top:10px;font-weight:800;color:var(--txt)}.wl .sign small{display:block;color:var(--mut);font-weight:600}
+.opt-card{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:13px;margin:8px 0;border-radius:16px;border:2px solid var(--bdg);background:rgba(var(--br),.5);color:var(--txt);cursor:pointer;transition:transform .12s}
+.opt-card:active{transform:scale(.98)}.opt-card.on{border-color:var(--ac);box-shadow:0 0 0 3px rgba(var(--acr),.25)}
+.opt-card .si{width:42px;height:42px;border-radius:12px;background:rgba(var(--acr),.18);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+body.day .opt-card .si{color:var(--on-ac)}
+.opt-card b{display:block;font-size:14px}.opt-card small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.dash-tag{direction:ltr;unicode-bidi:isolate}
+.wl-logo .pro{color:var(--ac)}
 
 </style>
 </head>
@@ -247,7 +269,7 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;font-size:12.5px;pa
   <button type="button" class="tab" data-act="tab" data-tab="hist"><span class="tic" data-ic="history"></span><span data-i="nav_hist"></span></button>
  </nav>
  <section id="tab-add" class="sec active">
-  <div class="dash-head"><span class="dash-title" data-i="dash_title"></span><span class="dash-tag">50% SHARE</span></div>
+  <div class="dash-head"><span class="dash-title" data-i="dash_title"></span><button type="button" class="icon-btn eye" id="btn-eye" data-act="toggle-eye" data-ti="eye_title"></button><span class="dash-tag" id="dash-tag">50% SHARE</span></div>
   <div class="grid2" id="boxes"></div>
   <div class="card entry-card">
    <div class="entry-head"><h3 id="form-title" style="margin:0"></h3><span class="entry-badge" id="form-badge"></span></div>
@@ -294,11 +316,11 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;font-size:12.5px;pa
 <script>
 "use strict";
 /* ---------- core: utils, state, persistence ---------- */
-const APP_VERSION="01.01";
+const APP_VERSION="01.03";
 const URL_PRIVACY="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/privacy.html";
 const URL_TERMS="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/terms.html";
 const DEV_WA="212698909205";
-const WITHDRAW_NAME="عبد القيوم";
+const WITHDRAW_NAME="";
 const $=id=>document.getElementById(id);
 const qs=(s,r)=>(r||document).querySelector(s);
 const qsa=(s,r)=>Array.from((r||document).querySelectorAll(s));
@@ -315,10 +337,12 @@ const LS={g:function(k){try{return localStorage.getItem(k);}catch(e){return null
 function plug(n){try{const C=window.Capacitor;if(!C)return null;if(C.Plugins&&C.Plugins[n])return C.Plugins[n];if(typeof C.registerPlugin==="function")return C.registerPlugin(n);}catch(e){}return null;}
 function isNative(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 
-const DEF_CFG={lang:"",currency:"MAD",cc:"212",theme:"night",palette:"cyber",bgImg:"",gA:28,gB:4,cA:54,cB:4,neon:true,
+const DEF_CFG={lang:"",currency:"MAD",cc:"212",theme:"night",palette:"cyber",bgImg:"",gA:28,gB:4,cA:54,cB:4,neon:true,expName:"",shareRate:50,welcomed:false,setupDone:false,hideNums:false,protectEdit:true,
+ boxPers:{inc:"weekly",sh:"weekly",wd:"weekly",net:"weekly"},
  sound:{on:true,vol:60,typing:true,success:true,error:true},
- notif:{on:true,every:2,days:[0,1,2,3,4,5,6],from:9,to:21,asked:false}};
+ notif:{on:true,every:2,days:[0,1,2,3,4,5,6],from:9,to:21,asked:false,hinted:false}};
 let txs=[],custs=[],supps=[],trash=[],cfg=JSON.parse(JSON.stringify(DEF_CFG));
+function shareRate(){const v=num(cfg.shareRate);return Math.min(100,Math.max(1,v||50))/100;}
 function mergeCfg(src){
   const o=JSON.parse(JSON.stringify(DEF_CFG));
   if(!src||typeof src!=="object")return o;
@@ -364,7 +388,7 @@ function legacyLoad(){
 }
 function sanitize(){
   if(!Array.isArray(txs))txs=[];if(!Array.isArray(custs))custs=[];if(!Array.isArray(supps))supps=[];if(!Array.isArray(trash))trash=[];
-  txs=txs.filter(function(x){return x&&x.id!=null;}).map(function(x){x.a=num(x.a);x.p=num(x.p);x.cr=num(x.cr);x.sh=num(x.sh);x.d=x.d||dateStr();x.tm=x.tm||"";x.note=x.note||"";x.img=x.img||"";x.c=x.c||"";return x;});
+  txs=txs.filter(function(x){return x&&x.id!=null;}).map(function(x){x.a=num(x.a);x.p=num(x.p);x.cr=num(x.cr);x.sh=num(x.sh);x.d=x.d||dateStr();x.tm=x.tm||"";x.note=x.note||"";x.img=x.img||"";x.c=x.t==="withdraw"?"":(x.c||"");return x;});
   custs=custs.filter(function(c){return c&&c.name;});supps=supps.filter(function(c){return c&&c.name;});
   txs.sort(function(a,b){return b.id-a.id;});
   syncAutoEntities();
@@ -391,6 +415,7 @@ async function loadState(){
 function range(ref,per){
   const d=new Date(ref+"T00:00:00");
   if(per==="daily")return [ref,ref];
+  if(per==="last7"||per==="last30"||per==="last365"){const n=per==="last7"?6:(per==="last30"?29:364),s0=new Date(d);s0.setDate(d.getDate()-n);return [dateStr(s0),ref];}
   if(per==="weekly"){const day=d.getDay(),s=new Date(d);s.setDate(d.getDate()+(day===0?-6:1-day));const e=new Date(s);e.setDate(s.getDate()+6);return [dateStr(s),dateStr(e)];}
   if(per==="monthly"){return [ref.slice(0,7)+"-01",dateStr(new Date(d.getFullYear(),d.getMonth()+1,0))];}
   return [ref.slice(0,4)+"-01-01",ref.slice(0,4)+"-12-31"];
@@ -399,7 +424,7 @@ function inRange(x,r){const v=x.d||"";return v>=r[0]&&v<=r[1];}
 function totals(list){
   const o={inc:0,cash:0,cr:0,old:0,sh:0,wd:0,buy:0,buyPaid:0,buyCr:0,spay:0};
   list.forEach(function(x){
-    if(x.t==="work"){o.inc+=x.a;o.cash+=x.p;o.cr+=x.cr;o.sh+=x.sh;}
+    if(x.t==="work"){o.inc+=x.a;o.cash+=x.p;o.cr+=x.cr;o.sh+=x.a*shareRate();}
     else if(x.t==="withdraw")o.wd+=x.a;
     else if(x.t==="pay")o.old+=x.a;
     else if(x.t==="buy"){o.buy+=x.a;o.buyPaid+=x.p;o.buyCr+=x.cr;}
@@ -521,25 +546,29 @@ bolt:'<path d="M13 3 5.5 13.5H11L10 21l8-11h-5.5z"/>',
 note:'<path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
 bag:'<path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
 alert:'<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.2"/>',
-play:'<path d="M8 5.5v13l10.5-6.5z"/>'
+play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+eye:'<path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+'eye-off':'<path d="M3 11.5c3 4.2 6 5.8 9 5.8s6-1.6 9-5.8"/><path d="M6.3 15.2l-1.6 2.3M12 17.4v2.8M17.7 15.2l1.6 2.3"/>',
+mode:'<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5"/><circle cx="17" cy="15" r="3"/><path d="M17 11.5V9M14 8.5l3-3 3 3"/>'
 };
 const IC_SZ={sm:"i16",xs:"i14",lg:"i26"};
 function ic(name,cls){return '<svg class="ic '+(IC_SZ[cls]||cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||"")+'</svg>';}
-let _lgid=0;
-const LOGO_LETTERS='<g fill="currentColor">\n<path d="M238 1074 L484 822 H586 V962 H516 V886 L330 1074 Z"/>\n<rect x="238" y="1066" width="417" height="72"/>\n<rect x="516" y="988" width="70" height="234"/>\n<path d="M707 822 H1032 V888 H777 V962 H707 Z"/>\n<path d="M707 988 H1008 V1054 H777 V1222 H707 Z"/>\n<rect x="1088" y="822" width="72" height="62"/>\n<rect x="1088" y="928" width="72" height="294"/>\n<rect x="1230" y="822" width="70" height="400"/>\n<mask id="lgm"><rect x="1300" y="880" width="420" height="400" fill="#fff"/><rect x="1500" y="880" width="26" height="110" fill="#000"/><rect x="1500" y="1150" width="26" height="110" fill="#000"/></mask>\n<path mask="url(#lgm)" fill-rule="evenodd" d="M1513 916a155 155 0 1 0 .01 0z M1513 986a85 85 0 1 1-.01 0z"/>\n</g>\n';
-const LOGO_PRO='<g class="pro" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="round">\n<path d="M1375 838 V738 H1428 a31 31 0 0 1 0 62 H1375"/>\n<path d="M1482 838 V770" /><path d="M1482 800 q0-32 38-32" stroke-linecap="butt"/>\n<path d="M1604 746 A46 46 0 0 0 1604 838" /><path d="M1612 746 A46 46 0 0 1 1612 838"/>\n</g>';
-function logoSvg(){_lgid++;const id="lgm"+_lgid;return '<svg viewBox="200 690 1520 560" xmlns="http://www.w3.org/2000/svg" aria-label="4Filo Pro">'+LOGO_LETTERS.split("lgm").join(id)+LOGO_PRO+'</svg>';}
-const GLYPH_4F='<svg viewBox="200 780 880 480" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor">'+'<path d="M238 1074 L484 822 H586 V962 H516 V886 L330 1074 Z"/><rect x="238" y="1066" width="417" height="72"/><rect x="516" y="988" width="70" height="234"/><path d="M707 822 H1032 V888 H777 V962 H707 Z"/><path d="M707 988 H1008 V1054 H777 V1222 H707 Z"/>'+'</g></svg>';
+const LOGO_LETTERS='<g fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">\n<path d="M61 53V124"/>\n<path d="M118 53V124M118 53H154a17 17 0 0 1 0 35H118M118 88H160a18 18 0 0 1 0 36H118"/>\n<path d="M226 53V124M226 53H262a17 17 0 0 1 0 35H226M258 88L284 124"/>\n<path d="M322 124L370 53L418 124M344 100H396"/>\n<path d="M562 124V53L500 106H594"/>\n<path d="M632 124V53H694M632 88H680"/>\n<path d="M726 53V124"/>\n<path d="M770 53V124H830"/>\n</g>';
+const LOGO_PRO='<g class="pro" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">\n<path d="M52 184H310M533 184H828"/>\n<path d="M346 198V171H362a9 9 0 0 1 0 18H346"/>\n<path d="M408 198V171H424a9 9 0 0 1 0 18H408M421 189L432 198"/>\n<rect x="470" y="171" width="34" height="27" rx="9"/>\n</g>';
+function logoSvg(){return '<svg viewBox="36 30 800 186" xmlns="http://www.w3.org/2000/svg" aria-label="IBRA 4FIL PRO">'+LOGO_LETTERS+LOGO_PRO+'</svg>';}
+function logoSvgColored(c1,c2){return logoSvg().replace('stroke="currentColor" stroke-width="21"','stroke="'+c1+'" stroke-width="21"').replace('stroke="currentColor" stroke-width="7"','stroke="'+c2+'" stroke-width="7"');}
 
 /* ---------- i18n core, theme, currency, neon ---------- */
 const K={};let LANG="ary";
-function t(k,v){const e=K[k];if(!e)return k;const i=LANG==="ar"?0:(LANG==="ary"?1:2);let s=e[i]||e[0]||k;if(v)s=s.replace(/\{(\w+)\}/g,function(m,n){return v[n]!=null?v[n]:m;});return s;}
+const EXPK={bx_wd:1,ty_withdraw:1,ty_withdraw_short:1,rep_wd:1,rep_wd_list:1};
+function expNm(){try{return String((cfg&&cfg.expName)||"").trim();}catch(e){return "";}}
+function t(k,v){if(EXPK[k]&&expNm()&&K[k+"_n"]){k=k+"_n";v=Object.assign({n:expNm()},v||{});}const e=K[k];if(!e)return k;const i=LANG==="ar"?0:(LANG==="ary"?1:2);let s=e[i]||e[0]||k;if(s.indexOf("{")>=0){const vv=Object.assign({p:Math.round(shareRate()*100)},v||{});s=s.replace(/\{(\w+)\}/g,function(m,n){return vv[n]!=null?vv[n]:m;});}return s;}
 function isRtl(){return LANG!=="en";}
 function detectLang(){const n=String((navigator.language||"")).toLowerCase();if(n.indexOf("en")===0)return "en";if(n.indexOf("ar")===0&&n.indexOf("ar-ma")!==0)return "ar";return "ary";}
 function applyLang(){
   LANG=cfg.lang||detectLang();
   const h=document.documentElement;h.lang=LANG==="en"?"en":"ar";h.dir=isRtl()?"rtl":"ltr";
-  document.title="4Filo Pro";
+  document.title="IBRA 4FIL PRO";
   qsa("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"));});
   qsa("[data-ph]").forEach(function(e){e.setAttribute("placeholder",t(e.getAttribute("data-ph")));});
   qsa("[data-ti]").forEach(function(e){e.setAttribute("title",t(e.getAttribute("data-ti")));e.setAttribute("aria-label",t(e.getAttribute("data-ti")));});
@@ -684,14 +713,14 @@ Object.assign(K,{
 "Total income"
 ],
 "bx_sh": [
-"إجمالي حصتي 50%",
-"إجمالي حصتي 50%",
-"My share 50%"
+"إجمالي حصتي {p}%",
+"إجمالي حصتي {p}%",
+"My share {p}%"
 ],
 "bx_wd": [
-"مسحوبات عبد القيوم",
-"مصروف عبد القيوم",
-"Abdelqayoum withdrawals"
+"مصروف",
+"مصروف",
+"Expense"
 ],
 "bx_net": [
 "صافي ما تبقى لي",
@@ -784,9 +813,9 @@ Object.assign(K,{
 "New income"
 ],
 "ty_withdraw": [
-"مسحوب لعبد القيوم",
-"مصروف من عبد القيوم",
-"Withdrawal by Abdelqayoum"
+"مصروف",
+"مصروف",
+"Expense"
 ],
 "ty_pay": [
 "تسديد دين سابق من عميل",
@@ -804,9 +833,9 @@ Object.assign(K,{
 "Payment to supplier"
 ],
 "ty_withdraw_short": [
-"مسحوب عبد القيوم",
-"مصروف عبد القيوم",
-"Abdelqayoum withdrawal"
+"مصروف",
+"مصروف",
+"Expense"
 ],
 "f_pick_cust": [
 "اختر عميلاً أو اكتب اسماً جديداً",
@@ -879,9 +908,9 @@ Object.assign(K,{
 "Remove photo"
 ],
 "p_share": [
-"حصتي (50%)",
-"حصتي (50%)",
-"My share (50%)"
+"حصتي ({p}%)",
+"حصتي ({p}%)",
+"My share ({p}%)"
 ],
 "d_credit": [
 "آجل (كريدي)",
@@ -1179,9 +1208,9 @@ Object.assign(K,{
 "Show more"
 ],
 "rep_title": [
-"تقرير 4Filo Pro",
-"تقرير 4Filo Pro",
-"4Filo Pro report"
+"تقرير IBRA 4FIL PRO",
+"تقرير IBRA 4FIL PRO",
+"IBRA 4FIL PRO report"
 ],
 "rep_inc": [
 "الدخل العام",
@@ -1204,14 +1233,14 @@ Object.assign(K,{
 "Old debts collected"
 ],
 "rep_sh": [
-"حصتي (50%)",
-"حصتي (50%)",
-"My share (50%)"
+"حصتي ({p}%)",
+"حصتي ({p}%)",
+"My share ({p}%)"
 ],
 "rep_wd": [
-"مسحوبات عبد القيوم",
-"مصروف عبد القيوم",
-"Abdelqayoum withdrawals"
+"المصروف",
+"المصروف",
+"Expenses"
 ],
 "rep_net": [
 "صافي ما تبقى لي",
@@ -1254,9 +1283,9 @@ Object.assign(K,{
 "Suppliers in this period"
 ],
 "rep_wd_list": [
-"مسحوبات عبد القيوم",
-"مصروف عبد القيوم",
-"Abdelqayoum withdrawals"
+"المصروف",
+"المصروف",
+"Expenses"
 ],
 "rep_none": [
 "لا توجد عمليات في هذه الفترة",
@@ -1559,9 +1588,9 @@ Object.assign(K,{
 "Reminders are scheduled for the coming days and refreshed whenever you open the app."
 ],
 "nt_title": [
-"4Filo Pro",
-"4Filo Pro",
-"4Filo Pro"
+"IBRA 4FIL PRO",
+"IBRA 4FIL PRO",
+"IBRA 4FIL PRO"
 ],
 "nt_body1": [
 "هل سجّلت خدماتك الأخيرة؟ 📝",
@@ -1589,9 +1618,9 @@ Object.assign(K,{
 "Reminders to log your work"
 ],
 "nt_native_web": [
-"أنت تفتح نسخة المتصفح، افتح تطبيق 4Filo Pro المثبّت على الهاتف لتعمل الإشعارات",
-"نتا فاتح نسخة المتصفح، حل تطبيق 4Filo Pro المثبّت فالتيليفون باش تخدم الإشعارات",
-"You are in the browser version — open the installed 4Filo Pro app for notifications"
+"أنت تفتح نسخة المتصفح، افتح تطبيق IBRA 4FIL PRO المثبّت على الهاتف لتعمل الإشعارات",
+"نتا فاتح نسخة المتصفح، حل تطبيق IBRA 4FIL PRO المثبّت فالتيليفون باش تخدم الإشعارات",
+"You are in the browser version — open the installed IBRA 4FIL PRO app for notifications"
 ],
 "nt_old_apk": [
 "هذا الإصدار من التطبيق لا يتضمن الإشعارات، ثبّت أحدث APK",
@@ -2057,6 +2086,316 @@ Object.assign(K,{
 "تعذر إنشاء PDF",
 "ما قدرناش نصاوبو PDF",
 "Could not create PDF"
+],
+"bx_wd_n": [
+"مصروف {n}",
+"مصروف {n}",
+"{n}'s expense"
+],
+"ty_withdraw_n": [
+"مصروف من {n}",
+"مصروف من {n}",
+"Expense — {n}"
+],
+"ty_withdraw_short_n": [
+"مصروف {n}",
+"مصروف {n}",
+"{n}'s expense"
+],
+"rep_wd_n": [
+"مصروف {n}",
+"مصروف {n}",
+"{n}'s expense"
+],
+"rep_wd_list_n": [
+"مصروف {n}",
+"مصروف {n}",
+"{n}'s expense"
+],
+"st_expense": [
+"المصروف",
+"المصروف",
+"Expenses"
+],
+"st_expense_s": [
+"بدون اسم",
+"بلا إسم",
+"No name"
+],
+"ex_name": [
+"اسم صاحب المصروف (اختياري)",
+"إسم صاحب المصروف (اختياري)",
+"Expense owner name (optional)"
+],
+"ex_name_s": [
+"اتركه فارغاً ليظهر «مصروف» فقط، أو اكتب اسماً ليظهر في اللوحة والتقارير والسجل.",
+"خليه خاوي باش يبان غير «مصروف»، ولا كتب إسم باش يبان فاللوحة والتقارير والسجل.",
+"Leave empty to show just “Expense”, or type a name to show it on the dashboard, reports and history."
+],
+"ex_name_ph": [
+"مثال: أحمد",
+"مثال: أحمد",
+"e.g. Ahmed"
+],
+"ex_clear": [
+"إزالة الاسم",
+"حيّد الإسم",
+"Remove name"
+],
+"ex_preview": [
+"معاينة",
+"معاينة",
+"Preview"
+],
+"pl_last7": [
+"آخر 7 أيام",
+"آخر 7 أيام",
+"Last 7 days"
+],
+"pl_last30": [
+"آخر 30 يوم",
+"آخر 30 يوم",
+"Last 30 days"
+],
+"pl_last365": [
+"آخر سنة",
+"آخر سنة",
+"Last year"
+],
+"ps_last7": [
+"7 أيام",
+"7 أيام",
+"7 days"
+],
+"ps_last30": [
+"30 يوم",
+"30 يوم",
+"30 days"
+],
+"ps_last365": [
+"آخر سنة",
+"آخر سنة",
+"1 year"
+],
+"eye_title": [
+"إظهار / إخفاء المؤشرات",
+"بين / خبّي المؤشرات",
+"Show / hide figures"
+],
+"au_title": [
+"أدخل الرمز للمتابعة",
+"دخل الرمز باش تكمل",
+"Enter your PIN to continue"
+],
+"sc_protect": [
+"حماية الحذف والتعديل",
+"حماية المسح والتعديل",
+"Protect edit & delete"
+],
+"sc_protect_s": [
+"يطلب الرمز أو البصمة قبل حذف أو تعديل أي عملية",
+"كيطلب الرمز ولا البصمة قبل ما تمسح ولا تعدل أي عملية",
+"Asks for your PIN or fingerprint before editing or deleting"
+],
+"sc_protect_need": [
+"فعّل قفل التطبيق أولاً",
+"فعّل قفل التطبيق قبل",
+"Enable the app lock first"
+],
+"nt_rel_t": [
+"لضمان وصول الإشعار في وقته",
+"باش توصل الإشعارات فوقتها",
+"Make reminders arrive on time"
+],
+"nt_rel_s": [
+"بعض الهواتف توقف الإشعارات لتوفير البطارية. فعّل الخيارات التالية:",
+"بعض التيليفونات كيوقفو الإشعارات باش يوفرو البطارية. فعّل هاد الخيارات:",
+"Some phones stop notifications to save battery. Turn these on:"
+],
+"nt_exact": [
+"التنبيه الدقيق (في الموعد بالضبط)",
+"التنبيه الدقيق (فالوقت بالضبط)",
+"Exact alarms (on-time delivery)"
+],
+"nt_battery": [
+"استثناء التطبيق من توفير البطارية",
+"استثناء التطبيق من توفير البطارية",
+"Exclude the app from battery saving"
+],
+"nt_ok": [
+"مفعّل ✓",
+"مفعّل ✓",
+"On ✓"
+],
+"nt_fix": [
+"تفعيل",
+"فعّل",
+"Enable"
+],
+"nt_fix_needed": [
+"غير مفعّل",
+"ماشي مفعّل",
+"Off"
+],
+"nt_unknown": [
+"غير معروف",
+"ماشي معروف",
+"Unknown"
+],
+"nt_appset": [
+"فتح إعدادات التطبيق",
+"حل إعدادات التطبيق",
+"Open app settings"
+],
+"nt_autostart": [
+"التشغيل التلقائي",
+"التشغيل التلقائي",
+"Auto-start"
+],
+"nt_vendor": [
+"على هواتف Xiaomi وHuawei وOppo وSamsung وغيرها: فعّل «التشغيل التلقائي / Autostart» واجعل البطارية «بدون قيود».",
+"فتيليفونات Xiaomi وHuawei وOppo وSamsung وغيرهم: فعّل «التشغيل التلقائي / Autostart» وخلي البطارية «بلا قيود».",
+"On Xiaomi, Huawei, Oppo, Samsung and similar phones: enable “Autostart” and set battery to “No restrictions”."
+],
+"nt_rel_hint": [
+"لضمان وصول التذكيرات في وقتها: الإعدادات ← الإشعارات ← الموثوقية",
+"باش توصل التذكيرات فوقتها: الإعدادات ← الإشعارات ← الموثوقية",
+"For on-time reminders: Settings → Notifications → Reliability"
+],
+"su_title": [
+"اختر نظام عملك",
+"اختار نظام الخدمة ديالك",
+"Choose how you work"
+],
+"su_sub": [
+"سيُطبَّق نظام الحساب في لوحة المؤشرات والتقارير وكل أجزاء التطبيق.",
+"غادي يتطبق نظام الحساب فلوحة المؤشرات والتقرير وكاع التطبيق.",
+"Your accounting mode will be applied across the dashboard, reports and the whole app."
+],
+"su_solo": [
+"أعمل لحسابي الخاص (100%)",
+"خدّام لراسي (100%)",
+"I work for myself (100%)"
+],
+"su_solo_s": [
+"كل المدخول لي، وأخصم منه مصاريفي فقط",
+"كل المدخول ديالي، وكنخصم منو غير المصاريف",
+"All the income is mine; only my expenses are deducted"
+],
+"su_partner": [
+"أعمل مع صانع بنسبة 50%",
+"خدّام صانع بـ 50%",
+"I work with a partner (50%)"
+],
+"su_partner_s": [
+"لي نصف المدخول والنصف الآخر لصاحب الورشة",
+"عندي نص المدخول والنص الآخر لصاحب الخدمة",
+"I get half of the income and the other half goes to the workshop owner"
+],
+"su_note": [
+"يمكنك تغيير نظام الحساب لاحقاً من الإعدادات.",
+"تقدر تبدل نظام الحساب من بعد من الإعدادات.",
+"You can change this later in Settings."
+],
+"su_btn": [
+"متابعة",
+"كمّل",
+"Continue"
+],
+"st_mode": [
+"نظام الحساب",
+"نظام الحساب",
+"Accounting mode"
+],
+"st_mode_s": [
+"حصتي {p}% من المدخول",
+"حصتي {p}% من المدخول",
+"My share {p}% of income"
+],
+"md_custom": [
+"نسبة أخرى (%)",
+"نسبة أخرى (%)",
+"Other percentage (%)"
+],
+"md_note": [
+"يُطبَّق على كل العمليات، القديمة والجديدة.",
+"كيتطبق على كاع العمليات، القديمة والجديدة.",
+"Applied to all operations, old and new."
+],
+"wl_title": [
+"مرحباً بك في IBRA 4FIL PRO!",
+"مرحباً بك في IBRA 4FIL PRO!",
+"Welcome to IBRA 4FIL PRO!"
+],
+"wl_p1": [
+"معك إبراهيم الوزاني، مطوّر التطبيق وأحد أبناء المهنة، وأرحّب بك كثيراً على ثقتك بهذا المشروع الذي صمّمته خصيصاً لحرفيّي «الكاترفيل» ليكون سنداً عملياً وموثوقاً لتدبير حساباتك اليومية باحتراف ووضوح.",
+"معك إبراهيم الوزاني، مطور التطبيق وواحد من أهل الصنعة، وكنرحب بيك بزاف على الثقة ديالك فهاد المشروع اللي صممتو خصيصاً لصنايعية الكاترفيل باش يكون سند عملي وموثوق لتدبير حساباتك اليومية بكل احترافية ووضوح.",
+"This is Brahim El-Ouazzani, the app's developer and a fellow craftsman. Thank you for trusting this project, which I designed especially for Quatre-fil (overlock) craftsmen as a practical, reliable companion for managing your daily accounts with professionalism and clarity."
+],
+"wl_h2": [
+"لماذا صمّمنا IBRA 4FIL PRO لحرفيّي الكاترفيل؟",
+"علاش صممنا IBRA 4FIL PRO لصنايعية الكاترفيل؟",
+"Why did we design IBRA 4FIL PRO for Quatre-fil craftsmen?"
+],
+"wl_intro": [
+"يمنحك التطبيق فضاءً منظماً وسريعاً لتتحكم في حساباتك وتفاصيل عملك في الكاترفيل من مكان واحد:",
+"التطبيق كيعطيك فضاء منظم وسريع باش تتحكم فحساباتك وتفاصيل خدمتك فالكاترفيل من بلاصة وحدة:",
+"The app gives you an organised, fast space to control your accounts and the details of your work from one place:"
+],
+"wl_i1_t": [
+"ضبط الحسابات والعمليات:",
+"تضبيط الحسابات والعمليات:",
+"Accounts and operations under control:"
+],
+"wl_i1": [
+"سجّل خدمات الكاترفيل والمداخيل والمصاريف، وتابع الآجل والحصص بتقارير واضحة يسهل مشاركتها مع العملاء عبر واتساب أو الاتصال المباشر.",
+"سجل خدمات الكاترفيل والمداخيل والمصاريف، وتابع الكريدي والحصص بتقارير واضحة وسهلة المشاركة مع الكليان عبر واتساب أو الاتصال المباشر.",
+"Record your Quatre-fil jobs, income and expenses, and follow credit and shares with clear reports that are easy to share with clients via WhatsApp or a direct call."
+],
+"wl_i2_t": [
+"إدارة العملاء والموردين بمرونة:",
+"إدارة الكليان والموردين بمرونة:",
+"Flexible client and supplier management:"
+],
+"wl_i2": [
+"رتّب ملفات العملاء والموردين (السلعة والخيوط والمستلزمات)، وراجع سجلّهم وتنبيهاتك اليومية، مع إمكانية تخصيص المظهر واللغة والعملة بما يناسبك.",
+"رتب ملفات الكليان والموردين ديال السلعة والخيوط والمستلزمات، وراجع سجلهم وتنبيهاتك اليومية، مع إمكانية تخصيص المظهر واللغة والعملة بالطريقة اللي كتناسبك.",
+"Organise client and supplier files (goods, threads, supplies), review their history and your daily reminders, and customise the look, language and currency to suit you."
+],
+"wl_i3_t": [
+"حماية بياناتك حتى لو تغيّر الهاتف:",
+"حماية بياناتك ولو تبدل الهاتف:",
+"Your data is protected even if you change phone:"
+],
+"wl_i3": [
+"صُمّم التطبيق بحيث لو تعطّل هاتفك أو سُرق لا قدّر الله، يكفي أن تعيد تنزيل IBRA 4FIL PRO وتربطه بنفس البريد الإلكتروني الذي فتحت به الحساب القديم، فتعود إليك جميع المعاملات والديون المقيّدة دون أن يضيع منها شيء إن شاء الله.",
+"التطبيق مصمم باش وخا يخسر ليك التلفون أو يتسرق لا قدر الله، يكفي تعاود تنزل IBRA 4FIL PRO وتربطو بنفس البريد الإلكتروني اللي كنتي فاتح بيه الحساب القديم، وغادي يرجعو ليك جميع المعاملات والكريديات اللي مقيدة بلا ما يضيع فيهم حتى ريال إن شاء الله.",
+"The app is designed so that even if your phone breaks or is stolen, God forbid, you just reinstall IBRA 4FIL PRO and link it to the same email you used on the old account, and all your recorded transactions and credits come back without losing anything, God willing."
+],
+"wl_end": [
+"ابدأ الآن بخطوات مريحة وقيّد أول خدمة لك في الكاترفيل، ومرحباً بك في عائلة IBRA 4FIL PRO!",
+"بدا دابا بخطوات مرتاحة وقيد أول خدمة ديالك فالكاترفيل، ومرحباً بك في عائلة IBRA 4FIL PRO!",
+"Start now with easy steps and record your first Quatre-fil job — and welcome to the IBRA 4FIL PRO family!"
+],
+"wl_sign1": [
+"أطيب التحيات،",
+"أطيب التحيات،",
+"Best regards,"
+],
+"wl_sign2": [
+"إبراهيم الوزاني",
+"إبراهيم الوزاني",
+"Brahim El-Ouazzani"
+],
+"wl_ok": [
+"فهمت",
+"فهمت",
+"Got it"
+],
+"wl_again": [
+"عرض رسالة الترحيب",
+"عرض رسالة الترحيب",
+"Show the welcome message"
 ]
 });
 
@@ -2115,14 +2454,14 @@ function toast(msg,o){
 }
 function uiAlert(msg,title){
   return new Promise(function(res){
-    const o=openOverlay('<div class="modal-box"><div class="dlg-t">'+esc(title||"4Filo Pro")+'</div><div class="dlg-m">'+esc(msg)+'</div><div class="dlg-b"><button type="button" class="btn gold" data-r="1">'+esc(t("ok"))+'</button></div></div>',{cls:"dlg",sticky:true});
+    const o=openOverlay('<div class="modal-box"><div class="dlg-t">'+esc(title||"IBRA 4FIL PRO")+'</div><div class="dlg-m">'+esc(msg)+'</div><div class="dlg-b"><button type="button" class="btn gold" data-r="1">'+esc(t("ok"))+'</button></div></div>',{cls:"dlg",sticky:true});
     o.el.addEventListener("click",function(e){if(e.target.closest("[data-r]")){closeOverlay(o);res(true);}});
   });
 }
 function uiConfirm(msg,opts){
   opts=opts||{};
   return new Promise(function(res){
-    const o=openOverlay('<div class="modal-box"><div class="dlg-t">'+esc(opts.title||"4Filo Pro")+'</div><div class="dlg-m">'+esc(msg)+'</div><div class="dlg-b"><button type="button" class="btn gray" data-r="0">'+esc(opts.no||t("cancel"))+'</button><button type="button" class="btn '+(opts.danger?"green":"gold")+'" data-r="1">'+esc(opts.yes||t("ok"))+'</button></div></div>',{cls:"dlg",sticky:true});
+    const o=openOverlay('<div class="modal-box"><div class="dlg-t">'+esc(opts.title||"IBRA 4FIL PRO")+'</div><div class="dlg-m">'+esc(msg)+'</div><div class="dlg-b"><button type="button" class="btn gray" data-r="0">'+esc(opts.no||t("cancel"))+'</button><button type="button" class="btn '+(opts.danger?"green":"gold")+'" data-r="1">'+esc(opts.yes||t("ok"))+'</button></div></div>',{cls:"dlg",sticky:true});
     o.el.addEventListener("click",function(e){const b=e.target.closest("[data-r]");if(b){closeOverlay(o);res(b.getAttribute("data-r")==="1");}});
   });
 }
@@ -2175,6 +2514,7 @@ function waLink(phone,text){const n=waNumber(phone);return n?("https://wa.me/"+n
 const PERS=["daily","weekly","monthly","yearly"];
 const TYPES=["work","withdraw","pay","buy","spay"];
 const TY_ENT={work:"cust",pay:"cust",buy:"supp",spay:"supp"};
+const ROLL=["last7","last30","last365"];
 let curTab="add",boxPers={inc:"weekly",sh:"weekly",wd:"weekly",net:"weekly"},repPer="daily",currentImg="",histLimit=50;
 const prevBox={};
 function hydrateIcons(root){qsa("[data-ic]",root).forEach(function(e){e.innerHTML=ic(e.getAttribute("data-ic"));});}
@@ -2186,7 +2526,7 @@ function txSyn(x){
   return '<span class="syn pend" title="'+esc(t("syn_pend"))+'">'+ic("cloud-pend","xs")+'</span>';
 }
 function txDetail(x){
-  if(x.t==="work")return t("d_paid")+": "+money(x.p)+" | "+t("d_credit")+": "+money(x.cr)+" | "+t("d_share")+": "+money(x.sh);
+  if(x.t==="work")return t("d_paid")+": "+money(x.p)+" | "+t("d_credit")+": "+money(x.cr)+" | "+t("d_share")+": "+money(x.a*shareRate());
   if(x.t==="buy")return t("d_paid")+": "+money(x.p)+" | "+t("d_supp_credit")+": "+money(x.cr);
   if(x.t==="pay")return t("d_debt_paid");
   if(x.t==="spay")return t("d_supp_paid");
@@ -2215,15 +2555,19 @@ function animateNum(el,from,to){
   function step(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=money(from+(to-from)*e);if(k<1)requestAnimationFrame(step);else el.textContent=money(to);}
   requestAnimationFrame(step);
 }
+function renderEye(){const b=$("btn-eye");if(!b)return;b.innerHTML=ic(cfg.hideNums?"eye-off":"eye");b.classList.toggle("pop",false);}
 function renderBoxes(){
+  const tg=$("dash-tag");if(tg)tg.textContent=Math.round(shareRate()*100)+"% SHARE";
+  renderEye();
   const ref=$("dt").value||dateStr(),defs=[["inc","bx_inc"],["sh","bx_sh"],["wd","bx_wd"],["net","bx_net"]];
   $("boxes").innerHTML=defs.map(function(d){
-    const k=d[0],r=range(ref,boxPers[k]),tt=totals(txs.filter(function(x){return inRange(x,r);}));
-    return '<div class="box'+(k==="net"?" r":"")+'"><small>'+esc(t(d[1]))+" ("+esc(t("pl_"+boxPers[k]))+')</small><b data-k="'+k+'" data-v="'+tt[k]+'">'+esc(money(tt[k]))+'</b><div class="mini-p">'+PERS.map(function(p){return '<button type="button" class="mp-btn'+(boxPers[k]===p?" active":"")+'" data-act="box-per" data-k="'+k+'" data-p="'+p+'">'+esc(t("ps_"+p))+'</button>';}).join("")+'</div></div>';
+    const k=d[0],per=boxPers[k]||"weekly",r=range(ref,per),tt=totals(txs.filter(function(x){return inRange(x,r);}));
+    return '<div class="box'+(k==="net"?" r":"")+'"><small>'+esc(t(d[1]))+" ("+esc(t("pl_"+per))+')</small><b data-k="'+k+'" data-v="'+tt[k]+'">'+esc(cfg.hideNums?"••••":money(tt[k]))+'</b><div class="mini-p">'+PERS.map(function(p){return '<button type="button" class="mp-btn'+(per===p?" active":"")+'" data-act="box-per" data-k="'+k+'" data-p="'+p+'">'+esc(t("ps_"+p))+'</button>';}).join("")+'</div><div class="mini-p r3">'+ROLL.map(function(p){return '<button type="button" class="mp-btn'+(per===p?" active":"")+'" data-act="box-per" data-k="'+k+'" data-p="'+p+'">'+esc(t("ps_"+p))+'</button>';}).join("")+'</div></div>';
   }).join("");
-  qsa("#boxes b[data-k]").forEach(function(b){const k=b.getAttribute("data-k"),v=num(b.getAttribute("data-v")),pv=prevBox[k];if(pv!==undefined&&pv!==v)animateNum(b,pv,v);prevBox[k]=v;});
+  qsa("#boxes b[data-k]").forEach(function(b){const k=b.getAttribute("data-k"),v=num(b.getAttribute("data-v")),pv=prevBox[k];if(!cfg.hideNums&&pv!==undefined&&pv!==v)animateNum(b,pv,v);prevBox[k]=v;});
 }
-ACT["box-per"]=function(a){boxPers[a.getAttribute("data-k")]=a.getAttribute("data-p");renderBoxes();};
+ACT["toggle-eye"]=function(){cfg.hideNums=!cfg.hideNums;persistSoon();Snd.tap();renderBoxes();const b=$("btn-eye");if(b){const i=b.querySelector(".ic");if(i)i.classList.add("pop");}};
+ACT["box-per"]=function(a){const k=a.getAttribute("data-k"),p=a.getAttribute("data-p");boxPers[k]=p;cfg.boxPers=Object.assign({},boxPers);persistSoon();renderBoxes();};
 /* ----- entry form ----- */
 function entKindOfForm(){return TY_ENT[$("type").value]||null;}
 function renderTypeMenu(){
@@ -2245,7 +2589,7 @@ function setType(ty){
 }
 function calcPrev(){
   const ty=$("type").value,a=num($("amt").value),p=$("paid").value===""?0:num($("paid").value),cr=Math.max(0,a-p);
-  if(ty==="work")$("prev").innerHTML='<span>'+esc(t("p_share"))+': <b>'+esc(money(a*0.5))+'</b></span><span>'+esc(t("d_credit"))+': <b>'+esc(money(cr))+'</b></span>';
+  if(ty==="work")$("prev").innerHTML='<span>'+esc(t("p_share"))+': <b>'+esc(money(a*shareRate()))+'</b></span><span>'+esc(t("d_credit"))+': <b>'+esc(money(cr))+'</b></span>';
   else if(ty==="buy")$("prev").innerHTML='<span>'+esc(t("d_supp_credit"))+': <b>'+esc(money(cr))+'</b></span>';
 }
 function closeDropdowns(){
@@ -2286,7 +2630,7 @@ ACT["save-tx"]=async function(){
   const now=new Date(),d=$("dt").value||dateStr(now),tm=$("tm").value||timeStr(now),kind=TY_ENT[ty];
   const name=ty==="withdraw"?WITHDRAW_NAME:(($("ent").value||"").trim()||t(kind==="supp"?"gen_supp":"gen_client"));
   const hasPaid=(ty==="work"||ty==="buy"),p=hasPaid?($("paid").value===""?0:num($("paid").value)):a;
-  const obj={id:editId?Number(editId):uid(),t:ty,c:name,a:r2(a),p:r2(p),cr:hasPaid?r2(Math.max(0,a-p)):0,sh:ty==="work"?r2(a*0.5):0,d:d,tm:tm,note:$("note").value.trim(),img:currentImg,mt:Date.now()};
+  const obj={id:editId?Number(editId):uid(),t:ty,c:name,a:r2(a),p:r2(p),cr:hasPaid?r2(Math.max(0,a-p)):0,sh:ty==="work"?r2(a*shareRate()):0,d:d,tm:tm,note:$("note").value.trim(),img:currentImg,mt:Date.now()};
   if(editId){const i=txs.findIndex(function(x){return x.id===Number(editId);});if(i>-1)txs[i]=obj;else txs.unshift(obj);}else txs.unshift(obj);
   txs.sort(function(x,y){return y.id-x.id;});
   syncAutoEntities();
@@ -2307,8 +2651,9 @@ function editTx(id){
   $("save-btn").innerHTML=ic("check")+esc(t("save_edits"));$("cancel-edit-btn").style.display="inline-flex";$("cancel-edit-btn").textContent=t("cancel_edit");
   window.scrollTo(0,0);
 }
-ACT["edit-tx"]=function(a){editTx(Number(a.getAttribute("data-id")));};
+ACT["edit-tx"]=async function(a){if(!(await authorize()))return;editTx(Number(a.getAttribute("data-id")));};
 ACT["del-tx"]=async function(a){
+  if(!(await authorize()))return;
   const id=Number(a.getAttribute("data-id")),tid=await deleteTx(id);if(!tid)return;
   renderAll();Snd.tap();
   toast(t("moved_trash"),{action:t("undo"),fn:async function(){await restoreTrash(tid);renderAll();}});
@@ -2342,6 +2687,7 @@ ACT["add-ent"]=async function(a){
   nI.value="";pI.value="";await persist();renderAll();toast(t("saved"),{type:"ok"});
 };
 ACT["ent-edit"]=async function(a){
+  if(!(await authorize()))return;
   const kind=a.getAttribute("data-kind"),c=findEnt(kind,a.getAttribute("data-id"));if(!c)return;
   const r=await uiForm(t("edit"),[{id:"n",label:t("f_name"),value:c.name},{id:"p",label:t("c_phone_ph"),value:c.phone||"",type:"tel"}]);
   if(!r)return;const nn=r.n.trim();if(!nn){toast(t("err_name"),{type:"err"});return;}
@@ -2352,6 +2698,7 @@ ACT["ent-edit"]=async function(a){
   await persist();renderAll();toast(t("saved"),{type:"ok"});
 };
 ACT["ent-del"]=async function(a){
+  if(!(await authorize()))return;
   const kind=a.getAttribute("data-kind"),c=findEnt(kind,a.getAttribute("data-id"));if(!c)return;
   const ok=await uiConfirm(t("confirm_del_ent",{n:c.name}),{danger:true,yes:t("delete")});if(!ok)return;
   const tid=await deleteEntity(kind,c.id);renderAll();
@@ -2371,7 +2718,7 @@ function entModel(kind,name,per,ref){
 function perLabel(per,r){return t("pl_"+per)+": "+(r[0]===r[1]?r[0]:(r[0]+" → "+r[1]));}
 function entReportText(kind,name,per,ref){
   const m=entModel(kind,name,per,ref),L=[];
-  L.push("*4Filo Pro*");L.push(t(kind==="supp"?"wa_title_supp":"wa_title_cust"));
+  L.push("*IBRA 4FIL PRO*");L.push(t(kind==="supp"?"wa_title_supp":"wa_title_cust"));
   L.push(name);L.push(perLabel(per,m.range));L.push("————————");
   L.push(t(kind==="supp"?"r_buy_total":"r_serv_total")+": "+money(m.tot));
   L.push(t("d_paid")+": "+money(m.paid));
@@ -2522,7 +2869,7 @@ function showLock(title,o){
 }
 function hideLock(){rootEl.classList.remove("lk-open");}
 async function bioAvailable(){const p=plug("IbraBio");if(!p)return false;try{const r=await p.isAvailable();return !!(r&&r.available);}catch(e){return false;}}
-async function bioAuth(){const p=plug("IbraBio");if(!p)throw new Error("no_bio");await p.authenticate({title:"4Filo Pro",cancel:t("cancel")});}
+async function bioAuth(){const p=plug("IbraBio");if(!p)throw new Error("no_bio");await p.authenticate({title:"IBRA 4FIL PRO",cancel:t("cancel")});}
 async function lkBioPress(){
   if(!lkResolver||!lkOpts.bio)return;
   try{await bioAuth();lkFinish({bio:true});}catch(e){const m=$("lk-msg");if(m)m.textContent=t("lk_bio_fail");}
@@ -2550,10 +2897,10 @@ async function setPinFlow(){
   if(a.pin!==b.pin){toast(t("lk_mismatch"),{type:"err"});return false;}
   await storePin(a.pin);return true;
 }
-async function askCurrentPin(){
+async function askCurrentPin(title){
   let msg="";
   for(;;){
-    const r=await showLock(t("lk_current"),{cancelable:true,msg:msg});
+    const r=await showLock(title||t("lk_current"),{cancelable:true,msg:msg});
     if(!r.pin){hideLock();return false;}
     if(await verifyPin(r.pin)){hideLock();return true;}
     msg=t("lk_wrong");lkShake();
@@ -2591,6 +2938,17 @@ function onBackground(){lkHiddenAt=Date.now();}
 function onForeground(){
   if(lockEnabled()&&lkHiddenAt&&Date.now()-lkHiddenAt>60000&&!lkUnlocking&&!lkResolver){unlockFlow().catch(function(){});}
   lkHiddenAt=0;
+  try{ntMaybeReschedule();if(typeof SET!=="undefined"&&SET&&SET.view==="notif")ntRelRender();}catch(e){}
+}
+
+let lastAuth=0;
+async function authorize(){
+  if(!lockEnabled()||!cfg.protectEdit)return true;
+  if(Date.now()-lastAuth<15000)return true;
+  if(bioOn()){try{await bioAuth();lastAuth=Date.now();return true;}catch(e){}}
+  const ok=await askCurrentPin(t("au_title"));
+  if(ok){lastAuth=Date.now();Snd.ok();}
+  return ok;
 }
 
 /* ---------- Google Drive backup (appDataFolder) ---------- */
@@ -2781,14 +3139,13 @@ function loadSvgImage(svg){return new Promise(function(res){try{const im=new Ima
 async function renderPdf(model){
   const F='"Almarai","Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Arial,sans-serif',W=1240,H=1754,M=80,rtl=isRtl(),MAXP=40;
   try{await document.fonts.load("800 40px Almarai");await document.fonts.load("700 40px Almarai");await document.fonts.load("400 30px Almarai");}catch(e){}
-  const logoSvg0=logoSvg().replace(/currentColor/g,"#FFFFFF").replace('class="pro"','class="pro" style="color:#FFD000"').replace('<g class="pro" fill="none" stroke="#FFFFFF"','<g class="pro" fill="none" stroke="#FFD000"');
-  const logoImg=await loadSvgImage(logoSvg0.replace("<svg ",'<svg width="760" height="280" '));
+  const logoImg=await loadSvgImage(logoSvgColored("#FFFFFF","#FFD000").replace("<svg ",'<svg width="800" height="186" '));
   const pages=[];let cv=null,cx=null,y=0,pageNo=0,stop=false;
   const ACC="#FFD000",INK="#101720",MUT="#64748b",LINE="#e5e7eb";
   function T(s,px,py,o){o=o||{};cx.font=(o.w||700)+" "+(o.s||38)+"px "+F;cx.fillStyle=o.c||INK;cx.textAlign=o.a||"left";cx.direction=o.d||"ltr";cx.textBaseline="middle";cx.fillText(String(s),px,py);}
   const LX=rtl?W-M:M,VX=rtl?M:W-M,LA=rtl?"right":"left",VA=rtl?"left":"right",LD=rtl?"rtl":"ltr";
   function finishPage(){
-    cx.fillStyle=MUT;cx.font="400 26px "+F;cx.textAlign="center";cx.direction="ltr";cx.textBaseline="middle";cx.fillText("4Filo Pro  ·  "+pageNo,W/2,H-50);
+    cx.fillStyle=MUT;cx.font="400 26px "+F;cx.textAlign="center";cx.direction="ltr";cx.textBaseline="middle";cx.fillText("IBRA 4FIL PRO  ·  "+pageNo,W/2,H-50);
     const b64=cv.toDataURL("image/jpeg",0.88).split(",")[1];pages.push({jpg:b64ToBytes(b64),w:W,h:H});cv.width=1;cv.height=1;
   }
   function newPage(){
@@ -2798,7 +3155,7 @@ async function renderPdf(model){
     cx.fillStyle="#FFFFFF";cx.fillRect(0,0,W,H);
     if(pageNo===1){
       cx.fillStyle=INK;cx.fillRect(0,0,W,300);cx.fillStyle=ACC;cx.fillRect(0,300,W,12);
-      if(logoImg){const lw=250,lh=lw*(560/1520);cx.drawImage(logoImg,rtl?W-M-lw:M,36,lw,lh);}
+      if(logoImg){const lw=300,lh=lw*(186/800);cx.drawImage(logoImg,rtl?W-M-lw:M,36,lw,lh);}
       T(model.title,LX,170,{w:800,s:60,c:ACC,a:LA,d:LD});
       T(model.sub||"",LX,244,{w:400,s:34,c:"#FFFFFF",a:LA,d:LD});
       y=372;
@@ -2847,11 +3204,11 @@ async function sharePdf(pages,name){
   const pdf=buildPdf(pages),FS=plug("Filesystem"),SH=plug("Share");
   if(isNative()&&FS&&SH){
     const res=await FS.writeFile({path:name,data:bytesToB64(pdf),directory:"CACHE"});
-    try{await SH.share({title:"4Filo Pro",url:res.uri,dialogTitle:t("share_pdf")});}catch(e){if(/cancel/i.test(msgOf(e)))return;throw e;}
+    try{await SH.share({title:"IBRA 4FIL PRO",url:res.uri,dialogTitle:t("share_pdf")});}catch(e){if(/cancel/i.test(msgOf(e)))return;throw e;}
     return;
   }
   const blob=new Blob([pdf],{type:"application/pdf"});
-  try{const file=new File([blob],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"4Filo Pro"});return;}}catch(e){if(/abort|cancel/i.test(msgOf(e)))return;}
+  try{const file=new File([blob],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"IBRA 4FIL PRO"});return;}}catch(e){if(/abort|cancel/i.test(msgOf(e)))return;}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
 }
@@ -2868,7 +3225,7 @@ async function shareGeneralPdf(){
     if(d.g.supp.length){blocks.push({type:"title",text:t("rep_supps")+" ("+d.g.supp.length+")"});d.g.supp.forEach(function(g){blocks.push({type:"group",h:g.name,hv:t("r_buy_total")+": "+money(g.tot)+" | "+t("d_supp_credit")+": "+money(g.cr),items:g.items.map(itemOf)});});}
     if(d.g.wd.length){blocks.push({type:"title",text:t("rep_wd_list")});blocks.push({type:"group",h:t("rep_wd_list"),hv:money(tt.wd),items:d.g.wd.map(itemOf)});}
     const pages=await renderPdf({title:t("rep_title"),sub:perLabel(repPer,d.range),blocks:blocks});
-    await sharePdf(pages,"4Filo_Report_"+d.ref+".pdf");
+    await sharePdf(pages,"IBRA4FIL_Report_"+d.ref+".pdf");
   }catch(err){uiAlert(t("pdf_fail")+": "+msgOf(err));}
 }
 async function shareEntityPdf(kind,name,per,ref){
@@ -2879,17 +3236,13 @@ async function shareEntityPdf(kind,name,per,ref){
     const blocks=[{type:"rows",rows:rows}];
     if(m.list.length){blocks.push({type:"title",text:t("ent_ops")+" ("+m.list.length+")"});blocks.push({type:"group",h:name,hv:"",items:m.list.map(itemOf)});}
     const pages=await renderPdf({title:name,sub:t(sup?"wa_title_supp":"wa_title_cust")+" · "+perLabel(per,m.range),blocks:blocks});
-    await sharePdf(pages,"4Filo_"+(sup?"Supplier":"Client")+"_"+ref+".pdf");
+    await sharePdf(pages,"IBRA4FIL_"+(sup?"Supplier":"Client")+"_"+ref+".pdf");
   }catch(err){uiAlert(t("pdf_fail")+": "+msgOf(err));}
 }
 
 /* ---------- local notifications (reminders, work when the app is closed) ---------- */
 const NT={min:1000,max:2999,chan:"reminders"};
-function ntState(){
-  if(!isNative())return "web";
-  try{const C=window.Capacitor;if(C&&typeof C.isPluginAvailable==="function"&&!C.isPluginAvailable("LocalNotifications"))return "missing";}catch(e){}
-  return "ok";
-}
+function ntState(){return isNative()?"ok":"web";}
 function ntPlugin(){return ntState()==="ok"?plug("LocalNotifications"):null;}
 async function ntPermission(prompt){
   const p=ntPlugin();if(!p)return false;
@@ -2918,6 +3271,7 @@ async function ntReschedule(){
       }
     }
     if(list.length)await p.schedule({notifications:list});
+    LS.s("ibra_nt_last",String(Date.now()));
   }catch(e){if(window.console)console.warn("notif schedule",e);}
 }
 async function ntInit(){
@@ -2925,11 +3279,18 @@ async function ntInit(){
   try{
     if(cfg.notif.on&&!cfg.notif.asked){await ntPermission(true);cfg.notif.asked=true;persistSoon();}
     await ntReschedule();
+    if(!cfg.notif.hinted){
+      const ex=await ntExactState(),bt=await ntBatteryState();
+      if(ex===false||bt===false){toast(t("nt_rel_hint"),{});cfg.notif.hinted=true;persistSoon();}
+    }
   }catch(e){}
 }
+async function ntMaybeReschedule(){if(Date.now()-num(LS.g("ibra_nt_last"))>6*3600*1000)await ntReschedule();}
 async function ntTest(){
   const p=ntPlugin();
-  if(!p){const st=ntState();toast(t(st==="missing"?"nt_old_apk":"nt_native_web"),{type:"err"});return;}
+  if(!p){toast(t("nt_native_web"),{type:"err"});return;}
+  try{await p.checkPermissions();}
+  catch(e){toast(t("nt_old_apk")+" ("+msgOf(e).slice(0,60)+")",{type:"err"});return;}
   if(!(await ntPermission(true))){toast(t("nt_denied"),{type:"err"});return;}
   try{
     const hasCh=await ntChannel(p),o={id:NT.max+1,title:t("nt_title"),body:t("nt_body1"),schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true},smallIcon:"ic_stat_4filo"};
@@ -2937,6 +3298,73 @@ async function ntTest(){
     await p.schedule({notifications:[o]});toast(t("nt_test_sent"),{type:"ok"});
   }catch(e){toast(msgOf(e),{type:"err"});}
 }
+
+/* ----- reliability: exact alarms + battery optimisation ----- */
+async function ntExactState(){
+  const p=ntPlugin();if(!p||typeof p.checkExactNotificationSetting!=="function")return null;
+  try{const r=await p.checkExactNotificationSetting();return !!(r&&r.exact_alarm==="granted");}catch(e){return null;}
+}
+async function ntBatteryState(){
+  const sys=isNative()?plug("IbraSys"):null;if(!sys)return null;
+  try{const r=await sys.batteryStatus();return !!(r&&r.ignoring);}catch(e){return null;}
+}
+function relStatus(v){return v===null?'<span class="rel-st">'+esc(t("nt_unknown"))+'</span>':(v?'<span class="rel-st ok">'+esc(t("nt_ok"))+'</span>':'<span class="rel-st bad">'+esc(t("nt_fix_needed"))+'</span>');}
+async function ntRelRender(){
+  const box=$("rel-box");if(!box)return;
+  const ex=await ntExactState(),bt=await ntBatteryState();
+  if(!$("rel-box"))return;
+  box.innerHTML=
+   '<div class="rel-row"><span>'+esc(t("nt_exact"))+'</span><span>'+relStatus(ex)+(ex===false?' <button type="button" class="abtn pri" data-act="rel-exact">'+esc(t("nt_fix"))+'</button>':"")+'</span></div>'+
+   '<div class="rel-row"><span>'+esc(t("nt_battery"))+'</span><span>'+relStatus(bt)+(bt===false?' <button type="button" class="abtn pri" data-act="rel-battery">'+esc(t("nt_fix"))+'</button>':"")+'</span></div>'+
+   '<div class="set-acts"><button type="button" class="btn gray sm" data-act="rel-appset">'+esc(t("nt_appset"))+'</button><button type="button" class="btn gray sm" data-act="rel-auto">'+esc(t("nt_autostart"))+'</button></div>'+
+   '<p class="mut" style="font-size:11.5px;margin-top:8px">'+esc(t("nt_vendor"))+'</p>';
+}
+ACT["rel-exact"]=async function(){const p=ntPlugin();if(!p)return;try{await p.changeExactNotificationSetting();}catch(e){toast(msgOf(e),{type:"err"});}};
+ACT["rel-battery"]=async function(){const s=plug("IbraSys");if(!s)return;try{await s.requestIgnoreBattery();}catch(e){toast(msgOf(e),{type:"err"});}};
+ACT["rel-appset"]=async function(){const s=plug("IbraSys");if(!s)return;try{await s.openAppSettings();}catch(e){toast(msgOf(e),{type:"err"});}};
+ACT["rel-auto"]=async function(){const s=plug("IbraSys");if(!s)return;try{await s.openAutoStart();}catch(e){toast(msgOf(e),{type:"err"});}};
+
+/* ---------- first-run welcome + accounting-mode setup ---------- */
+function welcomeHtml(){
+  return '<div class="modal-box"><div class="wl-logo">'+logoSvg()+'</div>'+
+   '<div class="dlg-t" style="text-align:center;font-size:17px">'+esc(t("wl_title"))+'</div>'+
+   '<div class="wl"><p>'+esc(t("wl_p1"))+'</p><h2>'+esc(t("wl_h2"))+'</h2><p>'+esc(t("wl_intro"))+'</p>'+
+   [["chart","wl_i1_t","wl_i1"],["users","wl_i2_t","wl_i2"],["cloud-ok","wl_i3_t","wl_i3"]].map(function(x){return '<div class="wl-it"><span class="si">'+ic(x[0])+'</span><div><b>'+esc(t(x[1]))+'</b><span class="d">'+esc(t(x[2]))+'</span></div></div>';}).join("")+
+   '<p style="margin-top:10px">'+esc(t("wl_end"))+'</p><div class="sign">'+esc(t("wl_sign1"))+'<small>'+esc(t("wl_sign2"))+'</small></div></div>'+
+   '<button type="button" class="btn gold" data-r="1" style="margin-top:14px">'+esc(t("wl_ok"))+'</button></div>';
+}
+function showWelcome(then){
+  const o=openOverlay(welcomeHtml(),{cls:"dlg wl",sticky:true});
+  o.el.addEventListener("click",function(e){
+    if(!e.target.closest("[data-r]"))return;
+    cfg.welcomed=true;persistSoon();closeOverlay(o);Snd.tap();
+    if(then!==false&&!cfg.setupDone)setTimeout(function(){showSetup();},250);
+  });
+}
+function showSetup(){
+  let pick=cfg.shareRate>=100?"solo":"partner";
+  function body(){
+    return '<div class="modal-box"><div class="dlg-t" style="font-size:17px">'+esc(t("su_title"))+'</div><div class="dlg-m">'+esc(t("su_sub"))+'</div>'+
+     '<button type="button" class="opt-card'+(pick==="solo"?" on":"")+'" data-p="solo"><span class="si">'+ic("user")+'</span><span><b>'+esc(t("su_solo"))+'</b><small>'+esc(t("su_solo_s"))+'</small></span></button>'+
+     '<button type="button" class="opt-card'+(pick==="partner"?" on":"")+'" data-p="partner"><span class="si">'+ic("users")+'</span><span><b>'+esc(t("su_partner"))+'</b><small>'+esc(t("su_partner_s"))+'</small></span></button>'+
+     '<p class="mut" style="font-size:11.5px;margin:6px 2px 4px">'+esc(t("su_note"))+'</p><button type="button" class="btn gold" data-ok="1">'+esc(t("su_btn"))+'</button></div>';
+  }
+  const o=openOverlay(body(),{cls:"dlg",sticky:true});
+  o.el.addEventListener("click",function(e){
+    const c=e.target.closest("[data-p]");
+    if(c){pick=c.getAttribute("data-p");o.el.innerHTML=body();Snd.tap();return;}
+    if(e.target.closest("[data-ok]")){
+      cfg.shareRate=pick==="solo"?100:50;cfg.setupDone=true;persistSoon();closeOverlay(o);renderAll();toast(t("saved"),{type:"ok"});
+    }
+  });
+}
+function maybeOnboard(){
+  try{
+    if(!cfg.welcomed)showWelcome();
+    else if(!cfg.setupDone)showSetup();
+  }catch(e){}
+}
+ACT["show-welcome"]=function(){showWelcome(false);};
 
 /* ---------- settings ---------- */
 let SET=null,setO=null;
@@ -2954,13 +3382,15 @@ function renderSettings(){
   if(v==="home"){
     h=setHead(t("settings"),false)+
       setItem("appearance","palette",t("st_appearance"),t("st_appearance_s"))+
+      setItem("mode","mode",t("st_mode"),t("st_mode_s"))+
+      setItem("expense","coins",t("st_expense"),expNm()||t("st_expense_s"))+
       setItem("lang","globe",t("st_lang"),LANGS_LABEL[cfg.lang||LANG]+" · "+curSym())+
       setItem("notif","bell",t("st_notif"),cfg.notif.on?t("on"):t("off"))+
       setItem("sound","volume",t("st_sound"),cfg.sound.on?t("on"):t("off"))+
       setItem("security","lock",t("st_security"),lockEnabled()?t("on"):t("off"))+
       setItem("backup","cloud",t("st_backup"),driveLinked()?t("drv_linked"):t("drv_unlinked"))+
       setItem("trash","trash",t("st_trash"),t("st_trash_s"),trash.length?String(trash.length):"")+
-      '<div class="foot"><div dir="ltr">© 4Filo Pro</div><div class="ver">'+esc(t("version"))+' '+esc(APP_VERSION)+' · '+(isNative()?"APK":"Web")+'</div><div class="links"><a class="lnk" data-act="open-url" data-u="'+esc(URL_TERMS)+'">'+esc(t("terms"))+'</a><span>·</span><a class="lnk" data-act="open-url" data-u="'+esc(URL_PRIVACY)+'">'+esc(t("privacy"))+'</a></div><button type="button" class="btn wa sm" style="margin:6px auto 0" data-act="contact-dev">'+ic("chat","sm")+esc(t("contact_dev"))+'</button><div class="dev">Developed by EL-OUAZZANI BRAHIM</div></div>';
+      '<div class="foot"><div dir="ltr">© IBRA 4FIL PRO</div><div class="ver">'+esc(t("version"))+' '+esc(APP_VERSION)+' · '+(isNative()?"APK":"Web")+'</div><div class="links"><a class="lnk" data-act="open-url" data-u="'+esc(URL_TERMS)+'">'+esc(t("terms"))+'</a><span>·</span><a class="lnk" data-act="open-url" data-u="'+esc(URL_PRIVACY)+'">'+esc(t("privacy"))+'</a></div><div style="margin:2px 0 6px"><a class="lnk" data-act="show-welcome">'+esc(t("wl_again"))+'</a></div><button type="button" class="btn wa sm" style="margin:6px auto 0" data-act="contact-dev">'+ic("chat","sm")+esc(t("contact_dev"))+'</button><div class="dev">Developed by EL-OUAZZANI BRAHIM</div></div>';
   }else if(v==="appearance"){
     h=setHead(t("st_appearance"),true)+
      '<div class="set-row col"><b>'+esc(t("ap_mode"))+'</b><div class="chips">'+chip("set-opt","theme","night",t("ap_night"),cfg.theme!=="day")+chip("set-opt","theme","day",t("ap_day"),cfg.theme==="day")+'</div></div>'+
@@ -2972,6 +3402,15 @@ function renderSettings(){
      '<div class="sect-t"><span>'+esc(t("ap_cards"))+'</span></div>'+
      rangeRow("cA",t("ap_c_tr"),cfg.cA,0,95,"%")+rangeRow("cB",t("ap_c_bl"),cfg.cB,0,24,"px")+
      '<button type="button" class="btn gray" data-act="ap-reset">'+ic("restore","sm")+esc(t("ap_reset"))+'</button>';
+  }else if(v==="mode"){
+    const r=Math.round(shareRate()*100),custom=(r!==100&&r!==50);
+    h=setHead(t("st_mode"),true)+
+     '<div class="set-row col"><b>'+esc(t("su_title"))+'</b><small>'+esc(t("st_mode_s"))+'</small><button type="button" class="opt-card'+(r===100?" on":"")+'" data-act="set-opt" data-k="rate" data-v="100"><span class="si">'+ic("user")+'</span><span><b>'+esc(t("su_solo"))+'</b><small>'+esc(t("su_solo_s"))+'</small></span></button><button type="button" class="opt-card'+(r===50?" on":"")+'" data-act="set-opt" data-k="rate" data-v="50"><span class="si">'+ic("users")+'</span><span><b>'+esc(t("su_partner"))+'</b><small>'+esc(t("su_partner_s"))+'</small></span></button></div>'+
+     '<div class="set-row col"><b>'+esc(t("md_custom"))+'</b><input id="rate-inp" type="number" inputmode="numeric" min="1" max="100" value="'+(custom?r:"")+'" data-inp="rate" placeholder="1 - 100" style="margin-top:6px"></div><p class="mut" style="font-size:11.5px">'+esc(t("md_note"))+'</p>';
+  }else if(v==="expense"){
+    h=setHead(t("st_expense"),true)+
+     '<div class="set-row col"><b>'+esc(t("ex_name"))+'</b><small>'+esc(t("ex_name_s"))+'</small><input id="exp-inp" type="text" value="'+esc(cfg.expName||"")+'" data-inp="expName" data-ph="ex_name_ph" placeholder="'+esc(t("ex_name_ph"))+'" style="margin-top:6px">'+(cfg.expName?'<div class="set-acts"><button type="button" class="btn gray sm" data-act="exp-clear">'+esc(t("ex_clear"))+'</button></div>':"")+'</div>'+
+     '<div class="set-row col"><b>'+esc(t("ex_preview"))+'</b><small>'+esc(t("ty_withdraw"))+' · '+esc(t("bx_wd"))+'</small></div>';
   }else if(v==="lang"){
     h=setHead(t("st_lang"),true)+
      '<div class="set-row col"><b>'+esc(t("lg_lang"))+'</b><div class="chips">'+["ary","ar","en"].map(function(k){return chip("set-opt","lang",k,LANGS_LABEL[k],(cfg.lang||LANG)===k);}).join("")+'</div></div>'+
@@ -2984,7 +3423,8 @@ function renderSettings(){
      '<div class="set-row col"><b>'+esc(t("nt_every"))+'</b><div class="chips">'+[1,2,3].map(function(h2){return chip("set-opt","n_every",String(h2),t("nt_h"+h2),n.every===h2);}).join("")+'</div></div>'+
      '<div class="set-row col"><b>'+esc(t("nt_days"))+'</b><div class="chips">'+days.map(function(d){return chip("set-opt","n_day",String(d),t("wd"+d),n.days.indexOf(d)>=0);}).join("")+'</div></div>'+
      '<div class="set-row col"><b>'+esc(t("nt_hours"))+'</b><div class="grid2" style="margin:6px 0 0"><div><label>'+esc(t("nt_from"))+'</label><select data-sel="n_from">'+hourOpts(n.from)+'</select></div><div><label>'+esc(t("nt_to"))+'</label><select data-sel="n_to">'+hourOpts(n.to)+'</select></div></div></div>'+
-     '<button type="button" class="btn gold" data-act="nt-test">'+ic("bell","sm")+esc(t("nt_test"))+'</button><p class="mut" style="font-size:11.5px;margin-top:10px">'+esc(t("nt_note"))+'</p>';
+     '<button type="button" class="btn gold" data-act="nt-test">'+ic("bell","sm")+esc(t("nt_test"))+'</button><p class="mut" style="font-size:11.5px;margin-top:10px">'+esc(t("nt_note"))+'</p>'+
+     (isNative()?'<div class="set-row col" style="margin-top:10px"><b>'+ic("alert","sm")+" "+esc(t("nt_rel_t"))+'</b><small>'+esc(t("nt_rel_s"))+'</small><div id="rel-box"></div></div>':"");
   }else if(v==="sound"){
     const s=cfg.sound;
     h=setHead(t("st_sound"),true)+
@@ -2997,7 +3437,7 @@ function renderSettings(){
   }else if(v==="security"){
     const on=lockEnabled();
     h=setHead(t("st_security"),true)+
-     '<div class="set-row col"><b>'+esc(t("sc_lock"))+'</b><small>'+esc(on?(t("on")+(bioOn()?" + "+t("sc_bio"):"")):t("off"))+'</small><div class="set-acts"><button type="button" class="btn gold sm" data-act="lock-set">'+ic("lock","sm")+esc(on?t("sc_change"):t("sc_enable"))+'</button>'+(on?'<button type="button" class="btn gray sm" data-act="lock-off">'+esc(t("sc_disable"))+'</button><button type="button" class="btn gray sm" id="bio-btn" data-act="bio-toggle" style="display:none">'+ic("finger","sm")+'<span id="bio-btn-t"></span></button>':"")+'</div></div><p class="mut" style="font-size:11.5px">'+esc(t("sc_note"))+'</p>';
+     '<div class="set-row col"><b>'+esc(t("sc_lock"))+'</b><small>'+esc(on?(t("on")+(bioOn()?" + "+t("sc_bio"):"")):t("off"))+'</small><div class="set-acts"><button type="button" class="btn gold sm" data-act="lock-set">'+ic("lock","sm")+esc(on?t("sc_change"):t("sc_enable"))+'</button>'+(on?'<button type="button" class="btn gray sm" data-act="lock-off">'+esc(t("sc_disable"))+'</button><button type="button" class="btn gray sm" id="bio-btn" data-act="bio-toggle" style="display:none">'+ic("finger","sm")+'<span id="bio-btn-t"></span></button>':"")+'</div></div><div class="set-row"><div><b>'+esc(t("sc_protect"))+'</b><small>'+esc(on?t("sc_protect_s"):t("sc_protect_need"))+'</small></div>'+sw("protect",cfg.protectEdit&&on)+'</div><p class="mut" style="font-size:11.5px">'+esc(t("sc_note"))+'</p>';
     if(on)bioAvailable().then(function(av){const b=$("bio-btn");if(b&&av){b.style.display="inline-flex";$("bio-btn-t").textContent=bioOn()?t("sc_bio_off"):t("sc_bio_on");}});
   }else if(v==="backup"){
     h=setHead(t("st_backup"),true)+
@@ -3014,6 +3454,7 @@ function renderSettings(){
   }
   box.innerHTML=h;
   if(v==="backup")updateDriveUI();
+  if(v==="notif")ntRelRender();
 }
 const LANGS_LABEL={ary:"الدارجة المغربية",ar:"العربية",en:"English"};
 function hourOpts(sel){let o="";for(let i=0;i<24;i++)o+='<option value="'+i+'"'+(i===sel?" selected":"")+'>'+p2(i)+':00</option>';return o;}
@@ -3022,6 +3463,7 @@ ACT.tgl=function(a){
   const k=a.getAttribute("data-k"),on=!!a.checked;
   if(k==="neon"){cfg.neon=on;applyTheme();}
   else if(k==="n_on"){cfg.notif.on=on;ntInit();}
+  else if(k==="protect"){if(on&&!lockEnabled()){a.checked=false;toast(t("sc_protect_need"),{type:"err"});return;}cfg.protectEdit=on;}
   else if(k==="s_on")cfg.sound.on=on;else if(k==="s_typing")cfg.sound.typing=on;else if(k==="s_success")cfg.sound.success=on;else if(k==="s_error")cfg.sound.error=on;
   persistSoon();
   if(k==="s_on"&&on)Snd.ok(true);
@@ -3033,6 +3475,7 @@ ACT["set-opt"]=function(a){
   else if(k==="palette"){cfg.palette=v;applyTheme();}
   else if(k==="lang"){cfg.lang=v;persistSoon();refreshStatic();return;}
   else if(k==="currency"){cfg.currency=v;renderAll();}
+  else if(k==="rate"){cfg.shareRate=Number(v);cfg.setupDone=true;renderAll();}
   else if(k==="n_every"){cfg.notif.every=Number(v);ntReschedule();}
   else if(k==="n_day"){const d=Number(v),i=cfg.notif.days.indexOf(d);if(i>=0){if(cfg.notif.days.length>1)cfg.notif.days.splice(i,1);}else cfg.notif.days.push(d);ntReschedule();}
   persistSoon();renderSettings();
@@ -3048,11 +3491,14 @@ document.addEventListener("change",function(e){
   const x=e.target;if(!x||!x.getAttribute)return;
   const sel=x.getAttribute("data-sel");
   if(sel==="n_from"||sel==="n_to"){const n=cfg.notif;if(sel==="n_from")n.from=Number(x.value);else n.to=Number(x.value);if(n.to<n.from){if(sel==="n_from")n.to=n.from;else n.from=n.to;}persistSoon();ntReschedule();renderSettings();}
+  if(x.getAttribute("data-inp")==="rate"){const n=Math.round(Number(x.value));if(n>=1&&n<=100){cfg.shareRate=n;cfg.setupDone=true;persistSoon();renderAll();renderSettings();}else{toast(t("err_amount"),{type:"err"});}}
+  if(x.getAttribute("data-inp")==="expName"){cfg.expName=String(x.value||"").trim().slice(0,30);persistSoon();renderAll();renderSettings();}
   if(x.getAttribute("data-inp")==="cc"){const v=String(x.value).replace(/\D/g,"");cfg.cc=v||"212";persistSoon();x.value=cfg.cc;}
   if(x.id==="bg-file")handleBgFile(x);
   if(x.id==="import-file")handleImportFile(x);
   if(x.id==="img-file")handleImg(x);
 });
+ACT["exp-clear"]=function(){cfg.expName="";persistSoon();renderAll();renderSettings();};
 ACT["ap-reset"]=function(){cfg.gA=28;cfg.gB=4;cfg.cA=54;cfg.cB=4;cfg.palette="cyber";cfg.theme="night";cfg.neon=true;applyTheme();persistSoon();renderSettings();};
 ACT["bg-pick"]=function(){const f=$("bg-file");if(f)f.click();};
 ACT["bg-clear"]=function(){cfg.bgImg="";applyTheme();persistSoon();renderSettings();};
@@ -3068,16 +3514,16 @@ ACT["lock-set"]=function(){return onLockSet();};
 ACT["lock-off"]=function(){return onLockOff();};
 ACT["bio-toggle"]=function(){return onBioToggle();};
 ACT["trash-restore"]=async function(a){const ok=await restoreTrash(Number(a.getAttribute("data-id")));renderAll();renderSettings();if(ok)toast(t("tr_restored"),{type:"ok"});};
-ACT["trash-purge"]=async function(a){if(!(await uiConfirm(t("tr_purge_q"),{danger:true,yes:t("tr_purge")})))return;await purgeTrash(Number(a.getAttribute("data-id")));renderSettings();};
-ACT["trash-empty"]=async function(){if(!(await uiConfirm(t("tr_empty_q"),{danger:true,yes:t("tr_empty")})))return;await emptyTrash();renderSettings();};
+ACT["trash-purge"]=async function(a){if(!(await authorize()))return;if(!(await uiConfirm(t("tr_purge_q"),{danger:true,yes:t("tr_purge")})))return;await purgeTrash(Number(a.getAttribute("data-id")));renderSettings();};
+ACT["trash-empty"]=async function(){if(!(await authorize()))return;if(!(await uiConfirm(t("tr_empty_q"),{danger:true,yes:t("tr_empty")})))return;await emptyTrash();renderSettings();};
 ACT["open-url"]=function(a){openExternal(a.getAttribute("data-u"));};
-ACT["contact-dev"]=function(){openExternal("https://wa.me/"+DEV_WA+"?text="+encodeURIComponent("4Filo Pro "+APP_VERSION));};
+ACT["contact-dev"]=function(){openExternal("https://wa.me/"+DEV_WA+"?text="+encodeURIComponent("IBRA 4FIL PRO "+APP_VERSION));};
 /* export / import */
 async function exportData(){
-  const data=JSON.stringify({app:"4FILOPRO",v:3,txs:txs,custs:custs,supps:supps,trash:trash,cfg:cfg},null,2),name="4Filo_Backup_"+dateStr()+".json",FS=plug("Filesystem"),SH=plug("Share");
+  const data=JSON.stringify({app:"4FILOPRO",v:3,txs:txs,custs:custs,supps:supps,trash:trash,cfg:cfg},null,2),name="IBRA4FIL_Backup_"+dateStr()+".json",FS=plug("Filesystem"),SH=plug("Share");
   if(isNative()&&FS&&SH){
     const r=await FS.writeFile({path:name,data:data,directory:"CACHE",encoding:"utf8"});
-    try{await SH.share({title:"4Filo Pro",url:r.uri,dialogTitle:t("bk_export")});}catch(e){if(/cancel/i.test(msgOf(e)))return;throw e;}
+    try{await SH.share({title:"IBRA 4FIL PRO",url:r.uri,dialogTitle:t("bk_export")});}catch(e){if(/cancel/i.test(msgOf(e)))return;throw e;}
     return;
   }
   const a=document.createElement("a");a.href="data:text/json;charset=utf-8,"+encodeURIComponent(data);a.download=name;document.body.appendChild(a);a.click();a.remove();
@@ -3145,11 +3591,13 @@ function wireGlobal(){
 function afterUnlock(){
   setTimeout(function(){if(driveLinked()&&isDirty())scheduleBackup();},3000);
   setTimeout(function(){ntInit();},1500);
+  setTimeout(function(){maybeOnboard();},500);
 }
 async function boot(){
   try{
     await loadState();
     if(migrated){await persist();migrated=false;}
+    boxPers=Object.assign({inc:"weekly",sh:"weekly",wd:"weekly",net:"weekly"},cfg.boxPers||{});
     applyTheme();applyLang();hydrateIcons(document);
     $("brand").innerHTML=logoSvg();$("btn-settings").innerHTML=ic("settings","lg");$("type-arrow").innerHTML=ic("chev","sm");
     buildNeon($("neon-bg"),36);
