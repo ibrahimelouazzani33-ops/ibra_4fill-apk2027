@@ -316,7 +316,7 @@ body.day .opt-card .si{color:var(--on-ac)}
 <script>
 "use strict";
 /* ---------- core: utils, state, persistence ---------- */
-const APP_VERSION="01.03";
+const APP_VERSION="01.04";
 const URL_PRIVACY="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/privacy.html";
 const URL_TERMS="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/terms.html";
 const DEV_WA="212698909205";
@@ -564,7 +564,7 @@ const EXPK={bx_wd:1,ty_withdraw:1,ty_withdraw_short:1,rep_wd:1,rep_wd_list:1};
 function expNm(){try{return String((cfg&&cfg.expName)||"").trim();}catch(e){return "";}}
 function t(k,v){if(EXPK[k]&&expNm()&&K[k+"_n"]){k=k+"_n";v=Object.assign({n:expNm()},v||{});}const e=K[k];if(!e)return k;const i=LANG==="ar"?0:(LANG==="ary"?1:2);let s=e[i]||e[0]||k;if(s.indexOf("{")>=0){const vv=Object.assign({p:Math.round(shareRate()*100)},v||{});s=s.replace(/\{(\w+)\}/g,function(m,n){return vv[n]!=null?vv[n]:m;});}return s;}
 function isRtl(){return LANG!=="en";}
-function detectLang(){const n=String((navigator.language||"")).toLowerCase();if(n.indexOf("en")===0)return "en";if(n.indexOf("ar")===0&&n.indexOf("ar-ma")!==0)return "ar";return "ary";}
+function detectLang(){const n=String((navigator.language||"")).toLowerCase();if(n.indexOf("en")===0)return "en";return "ar";}
 function applyLang(){
   LANG=cfg.lang||detectLang();
   const h=document.documentElement;h.lang=LANG==="en"?"en":"ar";h.dir=isRtl()?"rtl":"ltr";
@@ -2674,7 +2674,7 @@ function renderEnts(kind){
   if(!rows.length){box.innerHTML='<div class="empty">'+ic(kind==="supp"?"truck":"users")+esc(t(kind==="supp"?"s_none":"c_none"))+'</div>';return;}
   box.innerHTML=rows.map(function(c){
     const st=entStats(kind,c.name);
-    return '<div class="item" style="--ic:'+(st.rem>0?"var(--ac2)":"var(--ac)")+'"><div class="item-top"><div class="it-main"><b>'+esc(c.name)+'</b>'+(c.phone?' <small class="mut ph">'+esc(c.phone)+'</small>':"")+'<br>'+(st.last?'<span class="dt-badge">'+esc(t("last_op"))+": "+esc(st.last)+'</span>':'<small class="mut">'+esc(t("no_ops"))+'</small>')+'<br><small class="mut">'+esc(t(kind==="supp"?"s_total":"c_total"))+": "+esc(money(st.tot))+" | "+esc(t(kind==="supp"?"s_rem":"c_rem"))+': <b>'+esc(money(st.rem))+'</b></small></div><button type="button" class="abtn pri" data-act="open-ent" data-kind="'+kind+'" data-name="'+esc(c.name)+'">'+ic("file","sm")+esc(t("open_file"))+'</button></div><div class="actions">'+entPhoneBtns(kind,c)+'<button type="button" class="abtn" data-act="ent-edit" data-kind="'+kind+'" data-id="'+c.id+'">'+ic("edit","sm")+esc(t("edit"))+'</button><button type="button" class="abtn danger" data-act="ent-del" data-kind="'+kind+'" data-id="'+c.id+'">'+ic("trash","sm")+esc(t("delete"))+'</button></div></div>';
+    return '<div class="item" style="--ic:'+(st.rem>0?"var(--ac2)":"var(--ac)")+'"><div class="item-top"><div class="it-main"><b>'+esc(c.name)+'</b>'+(c.phone?' <small class="mut ph">'+esc(c.phone)+'</small>':"")+'<br>'+(st.last?'<span class="dt-badge">'+esc(t("last_op"))+": "+esc(st.last)+'</span>':'<small class="mut">'+esc(t("no_ops"))+'</small>')+'<br><small class="mut">'+esc(t(kind==="supp"?"s_total":"c_total"))+": "+esc(money(st.tot))+" | "+esc(t(kind==="supp"?"s_rem":"c_rem"))+': <b>'+esc(money(st.rem))+'</b></small></div><button type="button" class="abtn pri" data-act="open-ent" data-kind="'+kind+'" data-name="'+esc(c.name)+'">'+ic("file","sm")+esc(t("open_file"))+'</button></div><div class="actions">'+entPhoneBtns(kind,c)+'</div></div>';
   }).join("");
 }
 function findEnt(kind,id){return entList(kind).find(function(c){return String(c.id)===String(id);});}
@@ -2701,7 +2701,10 @@ ACT["ent-del"]=async function(a){
   if(!(await authorize()))return;
   const kind=a.getAttribute("data-kind"),c=findEnt(kind,a.getAttribute("data-id"));if(!c)return;
   const ok=await uiConfirm(t("confirm_del_ent",{n:c.name}),{danger:true,yes:t("delete")});if(!ok)return;
-  const tid=await deleteEntity(kind,c.id);renderAll();
+  const wasInModal=!!(ENT&&ENT.kind===kind&&ENT.name===c.name);
+  const tid=await deleteEntity(kind,c.id);
+  if(wasInModal)closeTop();
+  renderAll();
   if(tid)toast(t("moved_trash"),{action:t("undo"),fn:async function(){await restoreTrash(tid);renderAll();}});
 };
 ACT["ent-call"]=function(a){const c=findEnt(a.getAttribute("data-kind"),a.getAttribute("data-id"));if(c&&c.phone)openExternal(telLink(c.phone));};
@@ -2753,6 +2756,7 @@ function renderEntity(){
    '<div class="set-acts" style="margin:0 0 10px">'+(c.phone?'<button type="button" class="btn sm call-b" style="background:#3b82f6;color:#fff;flex:1" data-act="ent-call2">'+ic("phone","sm")+esc(t("call"))+'</button><button type="button" class="btn wa sm" style="flex:1" data-act="ent-wa2">'+ic("chat","sm")+esc(t("whatsapp"))+'</button>':'<button type="button" class="btn gray sm" style="flex:1" data-act="ent-addphone">'+ic("phone","sm")+esc(t("add_phone"))+'</button>')+'</div>'+
    '<div class="grid2"><div class="box"><small>'+esc(t(sup?"s_total":"c_total"))+'</small><b>'+esc(money(st.tot))+'</b></div><div class="box r"><small>'+esc(t(sup?"s_rem":"c_rem"))+'</small><b>'+esc(money(st.rem))+'</b></div></div>'+
    '<div class="grid2"><button type="button" class="btn gold sm" style="width:100%" data-act="ent-newop">'+ic("plus","sm")+esc(t(sup?"s_new_op":"c_new_op"))+'</button><button type="button" class="btn green sm" style="width:100%" data-act="ent-pay">'+ic("coins","sm")+esc(t(sup?"s_pay":"c_pay"))+'</button></div>'+
+   '<div class="grid2" style="margin-top:0"><button type="button" class="btn gray sm" style="width:100%" data-act="ent-edit" data-kind="'+ENT.kind+'" data-id="'+c.id+'">'+ic("edit","sm")+esc(t("edit"))+'</button><button type="button" class="btn sm" style="width:100%;background:var(--ac2);color:var(--on-ac2)" data-act="ent-del" data-kind="'+ENT.kind+'" data-id="'+c.id+'">'+ic("trash","sm")+esc(t("delete"))+'</button></div>'+
    '<h3 style="margin-top:14px">'+ic("chart","sm")+'<span style="flex:1">'+esc(t("ent_report"))+'</span></h3><div id="ent-rep"></div>'+
    '<h3 style="margin-top:14px">'+ic("history","sm")+'<span style="flex:1">'+esc(t("ent_ops"))+'</span></h3><div id="ent-ops"></div>';
   renderEntityReport();renderEntityOps();
