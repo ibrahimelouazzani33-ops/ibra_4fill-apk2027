@@ -251,6 +251,16 @@ body.day .opt-card .si{color:var(--on-ac)}
 .dash-tag{direction:ltr;unicode-bidi:isolate}
 .wl-logo .pro{color:var(--ac)}
 
+
+.rp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;cursor:pointer;border-bottom:1px solid var(--bd);transition:background .12s}
+.rp-row:last-child{border-bottom:0}
+.rp-row:active{background:rgba(var(--acr),.1)}
+.rp-row .rp-grp{display:flex;align-items:center;gap:8px}
+.rp-row .rp-chk{width:20px;flex-shrink:0;color:var(--ac);text-align:center}
+.rp-row .rp-label{font-weight:800;font-size:13.5px;color:var(--txt)}
+.rp-row .rp-ic{color:var(--ac);opacity:.9;flex-shrink:0}
+.rp-row.rp-custom{border-bottom:0;padding-bottom:6px}
+.rp-sep{border-top:1px solid var(--bd);margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -301,8 +311,7 @@ body.day .opt-card .si{color:var(--on-ac)}
  </section>
  <section id="tab-rep" class="sec">
   <div class="card">
-   <div class="pills" id="rep-pills"></div>
-   <input type="date" id="ref-dt">
+   <button type="button" class="type-trigger" id="rep-period-btn" data-act="rep-period-open"><span id="rep-period-label"></span><span class="type-arrow" id="rep-period-ic"></span></button>
    <div id="rep-box" class="rep"></div>
    <button type="button" class="btn gold" data-act="share-report-pdf"><span data-ic="file"></span><span data-i="rep_share"></span></button>
    <div id="rep-ents"></div>
@@ -316,7 +325,7 @@ body.day .opt-card .si{color:var(--on-ac)}
 <script>
 "use strict";
 /* ---------- core: utils, state, persistence ---------- */
-const APP_VERSION="01.04";
+const APP_VERSION="01.05";
 const URL_PRIVACY="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/privacy.html";
 const URL_TERMS="https://ibrahimelouazzani33-ops.github.io/ibra_4fill-apk2027/terms.html";
 const DEV_WA="212698909205";
@@ -421,6 +430,25 @@ function range(ref,per){
   return [ref.slice(0,4)+"-01-01",ref.slice(0,4)+"-12-31"];
 }
 function inRange(x,r){const v=x.d||"";return v>=r[0]&&v<=r[1];}
+function startOfWeek(d){const day=d.getDay(),s=new Date(d);s.setDate(d.getDate()+(day===0?-6:1-day));return s;}
+const REP_KINDS=["all","today","yesterday","week","lastweek","month","lastmonth"];
+function periodRange(sel){
+  const today=new Date(),todayStr=dateStr(today);
+  if(sel.kind==="all")return null;
+  if(sel.kind==="today")return [todayStr,todayStr];
+  if(sel.kind==="yesterday"){const y=new Date(today);y.setDate(today.getDate()-1);const ys=dateStr(y);return [ys,ys];}
+  if(sel.kind==="week")return range(todayStr,"weekly");
+  if(sel.kind==="lastweek"){const s0=startOfWeek(today);s0.setDate(s0.getDate()-7);const e0=new Date(s0);e0.setDate(s0.getDate()+6);return [dateStr(s0),dateStr(e0)];}
+  if(sel.kind==="month")return range(todayStr,"monthly");
+  if(sel.kind==="lastmonth"){const f=new Date(today.getFullYear(),today.getMonth()-1,1),l=new Date(today.getFullYear(),today.getMonth(),0);return [dateStr(f),dateStr(l)];}
+  if(sel.kind==="custom"){let s0=sel.start||sel.end||todayStr,e0=sel.end||sel.start||todayStr;if(s0>e0){const tmp=s0;s0=e0;e0=tmp;}return [s0,e0];}
+  return null;
+}
+function periodLabel(sel){
+  if(sel.kind==="all")return t("rp_all");
+  if(sel.kind==="custom"){const r=periodRange(sel);return r[0]===r[1]?r[0]:(r[0]+" → "+r[1]);}
+  return t("rp_"+sel.kind);
+}
 function totals(list){
   const o={inc:0,cash:0,cr:0,old:0,sh:0,wd:0,buy:0,buyPaid:0,buyCr:0,spay:0};
   list.forEach(function(x){
@@ -631,7 +659,7 @@ function buildNeon(host,count){
   host.innerHTML="";host.appendChild(frag);
 }
 
-Object.assign(K,{
+Object.assign(K,{"rp_title":["فترة التقرير", "فترة التقرير", "Report period"],"rp_custom":["فترة مخصصة", "فترة مخصصة", "Custom period"],"rp_start":["تاريخ البدء", "تاريخ البدء", "Start date"],"rp_end":["تاريخ النهاية", "تاريخ النهاية", "End date"],"rp_all":["جميع التواريخ", "جميع التواريخ", "All dates"],"rp_today":["اليوم", "اليوم", "Today"],"rp_yesterday":["الأمس", "البارح", "Yesterday"],"rp_week":["الأسبوع الحالي", "الأسبوع الحالي", "This week"],"rp_lastweek":["الأسبوع الماضي", "الأسبوع لي فات", "Last week"],"rp_month":["الشهر الحالي", "الشهر الحالي", "This month"],"rp_lastmonth":["الشهر الماضي", "الشهر لي فات", "Last month"],"rp_apply":["تطبيق", "تطبيق", "Apply"],
 "nav_dash": [
 "الرئيسية",
 "الداشبورد",
@@ -2515,7 +2543,7 @@ const PERS=["daily","weekly","monthly","yearly"];
 const TYPES=["work","withdraw","pay","buy","spay"];
 const TY_ENT={work:"cust",pay:"cust",buy:"supp",spay:"supp"};
 const ROLL=["last7","last30","last365"];
-let curTab="add",boxPers={inc:"weekly",sh:"weekly",wd:"weekly",net:"weekly"},repPer="daily",currentImg="",histLimit=50;
+let curTab="add",boxPers={inc:"weekly",sh:"weekly",wd:"weekly",net:"weekly"},repSel={kind:"all",start:"",end:""},currentImg="",histLimit=50;
 const prevBox={};
 function hydrateIcons(root){qsa("[data-ic]",root).forEach(function(e){e.innerHTML=ic(e.getAttribute("data-ic"));});}
 function typeColor(ty){return (ty==="withdraw"||ty==="spay")?"var(--ac2)":"var(--ac)";}
@@ -2808,8 +2836,8 @@ function periodGroups(list){
   return {cust:fin(cg),supp:fin(sg),wd:wd};
 }
 function repData(){
-  const ref=$("ref-dt").value||dateStr(),r=range(ref,repPer),list=txs.filter(function(x){return inRange(x,r);});
-  return {ref:ref,range:r,list:list,tt:totals(list),g:periodGroups(list)};
+  const r=periodRange(repSel),list=r?txs.filter(function(x){return inRange(x,r);}):txs.slice();
+  return {ref:dateStr(),range:r||["",""],list:list,tt:totals(list),g:periodGroups(list)};
 }
 function entAccordion(g,kind){
   const sup=kind==="supp";
@@ -2817,18 +2845,47 @@ function entAccordion(g,kind){
 }
 ACT.acc=function(a){a.parentNode.classList.toggle("open");};
 function renderRep(){
-  $("rep-pills").innerHTML=PERS.map(function(p){return '<button type="button" class="pill'+(repPer===p?" active":"")+'" data-act="rep-per" data-p="'+p+'">'+esc(t("pl_"+p))+'</button>';}).join("");
+  const lb=$("rep-period-label");if(lb)lb.textContent=periodLabel(repSel);
+  const ic0=$("rep-period-ic");if(ic0)ic0.innerHTML=ic("calendar","sm");
   const d=repData(),tt=d.tt;
   const rows=[["rep_inc",money(tt.inc)],["rep_cash",money(tt.cash)],["rep_cr",money(tt.cr)],["rep_old",money(tt.old)],["rep_sh",money(tt.sh)],["rep_wd","- "+money(tt.wd)]];
   const rows2=(tt.buy||tt.spay)?[["rep_buy",money(tt.buy)],["rep_buy_paid",money(tt.buyPaid)],["rep_buy_cr",money(tt.buyCr)],["rep_spay",money(tt.spay)]]:[];
-  $("rep-box").innerHTML='<h2>'+esc(t("rep_title"))+'</h2><p>'+esc(perLabel(repPer,d.range))+'</p>'+rows.map(function(r){return '<div class="row"><span>'+esc(t(r[0]))+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+rows2.map(function(r){return '<div class="row"><span>'+esc(t(r[0]))+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+'<div class="row hi"><span>'+esc(t("rep_net"))+'</span><b>'+esc(money(tt.net))+'</b></div>';
+  $("rep-box").innerHTML='<h2>'+esc(t("rep_title"))+'</h2><p>'+esc(periodLabel(repSel))+'</p>'+rows.map(function(r){return '<div class="row"><span>'+esc(t(r[0]))+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+rows2.map(function(r){return '<div class="row"><span>'+esc(t(r[0]))+'</span><b>'+esc(r[1])+'</b></div>';}).join("")+'<div class="row hi"><span>'+esc(t("rep_net"))+'</span><b>'+esc(money(tt.net))+'</b></div>';
   let h="";
   h+='<div class="sect-t"><span>'+ic("users","sm")+" "+esc(t("rep_custs"))+'</span><span class="cnt">'+d.g.cust.length+'</span></div>'+(d.g.cust.length?d.g.cust.map(function(g){return entAccordion(g,"cust");}).join(""):'<div class="empty">'+esc(t("rep_none"))+'</div>');
   if(d.g.supp.length)h+='<div class="sect-t"><span>'+ic("truck","sm")+" "+esc(t("rep_supps"))+'</span><span class="cnt">'+d.g.supp.length+'</span></div>'+d.g.supp.map(function(g){return entAccordion(g,"supp");}).join("");
   if(d.g.wd.length)h+='<div class="sect-t"><span>'+ic("coins","sm")+" "+esc(t("rep_wd_list"))+'</span><span class="cnt">'+d.g.wd.length+'</span></div><div class="ent"><div class="ent-b" style="display:block">'+d.g.wd.map(function(x){return '<div class="mini-row"><span>'+esc(x.d+(x.tm?" "+x.tm.slice(0,5):""))+((x.note)?'<br><small class="mut">'+esc(x.note)+'</small>':"")+'</span><b>'+esc(money(x.a))+'</b></div>';}).join("")+'</div></div>';
   $("rep-ents").innerHTML=h;
 }
-ACT["rep-per"]=function(a){repPer=a.getAttribute("data-p");renderRep();};
+let repDraft=null;
+function repPickerHtml(){
+  const d=repDraft,isCustom=d.kind==="custom";
+  function row(k,sel){return '<div class="rp-row" data-act="rp-pick" data-k="'+k+'"><span class="rp-grp"><span class="rp-label">'+esc(t("rp_"+k))+'</span><span class="rp-ic">'+ic("calendar","sm")+'</span></span><span class="rp-chk">'+(sel?ic("check","sm"):"")+'</span></div>';}
+  const rows=REP_KINDS.map(function(k){return row(k,d.kind===k);}).join("");
+  return '<div class="modal-box"><div class="sheet-h"><h3>'+esc(t("rp_title"))+'</h3><button type="button" class="back-btn" data-act="close-top">'+ic("x")+'</button></div>'+
+   row("custom",isCustom).replace('class="rp-row"','class="rp-row rp-custom"')+
+   '<div class="grid2" style="margin:0 0 4px"><div><label style="margin-top:0">'+esc(t("rp_start"))+'</label><input type="date" id="rp-start" value="'+esc(d.start||"")+'"></div><div><label style="margin-top:0">'+esc(t("rp_end"))+'</label><input type="date" id="rp-end" value="'+esc(d.end||"")+'"></div></div>'+
+   '<div class="rp-sep"></div>'+
+   '<div class="rp-list">'+rows+'</div>'+
+   '<button type="button" class="btn gold" data-act="rp-apply" style="margin-top:14px">'+esc(t("rp_apply"))+'</button></div>';
+}
+function renderRepPicker(){const b=qs(".modal.rp .modal-box");if(b)b.outerHTML=repPickerHtml();}
+ACT["rep-period-open"]=function(){
+  repDraft={kind:repSel.kind,start:repSel.start,end:repSel.end};
+  openOverlay(repPickerHtml(),{cls:"rp dlg",onClose:function(){repDraft=null;}});
+};
+ACT["rp-pick"]=function(a){repDraft.kind=a.getAttribute("data-k");Snd.tap();renderRepPicker();};
+document.addEventListener("change",function(e){
+  const x=e.target;if(!x||!x.id)return;
+  if((x.id==="rp-start"||x.id==="rp-end")&&repDraft){
+    if(x.id==="rp-start")repDraft.start=x.value;else repDraft.end=x.value;
+    repDraft.kind="custom";renderRepPicker();
+  }
+});
+ACT["rp-apply"]=function(){
+  repSel={kind:repDraft.kind,start:repDraft.start||"",end:repDraft.end||""};
+  closeTop();renderRep();Snd.ok();
+};
 ACT["share-report-pdf"]=function(){return shareGeneralPdf();};
 /* ----- history ----- */
 function renderHist(){
@@ -3228,7 +3285,7 @@ async function shareGeneralPdf(){
     if(d.g.cust.length){blocks.push({type:"title",text:t("rep_custs")+" ("+d.g.cust.length+")"});d.g.cust.forEach(function(g){blocks.push({type:"group",h:g.name,hv:t("r_serv_total")+": "+money(g.tot)+" | "+t("d_credit")+": "+money(g.cr),items:g.items.map(itemOf)});});}
     if(d.g.supp.length){blocks.push({type:"title",text:t("rep_supps")+" ("+d.g.supp.length+")"});d.g.supp.forEach(function(g){blocks.push({type:"group",h:g.name,hv:t("r_buy_total")+": "+money(g.tot)+" | "+t("d_supp_credit")+": "+money(g.cr),items:g.items.map(itemOf)});});}
     if(d.g.wd.length){blocks.push({type:"title",text:t("rep_wd_list")});blocks.push({type:"group",h:t("rep_wd_list"),hv:money(tt.wd),items:d.g.wd.map(itemOf)});}
-    const pages=await renderPdf({title:t("rep_title"),sub:perLabel(repPer,d.range),blocks:blocks});
+    const pages=await renderPdf({title:t("rep_title"),sub:periodLabel(repSel),blocks:blocks});
     await sharePdf(pages,"IBRA4FIL_Report_"+d.ref+".pdf");
   }catch(err){uiAlert(t("pdf_fail")+": "+msgOf(err));}
 }
@@ -3569,7 +3626,6 @@ function refreshStatic(){
 let backSet=false;
 function wireGlobal(){
   $("dt").addEventListener("change",renderBoxes);
-  $("ref-dt").addEventListener("change",renderRep);
   $("amt").addEventListener("input",calcPrev);$("paid").addEventListener("input",calcPrev);
   $("ent").addEventListener("focus",openEntDd);$("ent").addEventListener("input",openEntDd);
   $("search-c").addEventListener("input",function(){renderEnts("cust");});$("search-s").addEventListener("input",function(){renderEnts("supp");});
@@ -3606,7 +3662,6 @@ async function boot(){
     $("brand").innerHTML=logoSvg();$("btn-settings").innerHTML=ic("settings","lg");$("type-arrow").innerHTML=ic("chev","sm");
     buildNeon($("neon-bg"),36);
     buildLock();
-    $("ref-dt").value=dateStr();
     renderTypeMenu();resetForm();showTab("add");wireGlobal();renderSync();
     if(lockEnabled())unlockFlow().catch(function(){rootEl.classList.remove("locked","lk-open");});
     else{rootEl.classList.remove("locked");afterUnlock();}
